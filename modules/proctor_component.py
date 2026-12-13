@@ -23,7 +23,7 @@ def render_proctor_assistant(
     proctor_required: bool,
     session_active: bool,
     proctor_verified: bool = False,
-    seconds_remaining: int = 180,
+    seconds_remaining: int = 120,
     key: str = "proctor_assistant_widget",
 ) -> dict[str, Any] | None:
     """Render the live Camera/Mic/Screen-Share Proctor & AI Voice Assistant component."""

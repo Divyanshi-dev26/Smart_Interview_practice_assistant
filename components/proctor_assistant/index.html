@@ -226,7 +226,7 @@
       </div>
     </div>
     <div class="btn-group">
-      <span id="qTimerBadge" class="timer-pill" style="display:none;">⏱️ 03:00</span>
+      <span id="qTimerBadge" class="timer-pill" style="display:none;">⏱️ 02:00</span>
       <button id="btnSpeak" class="btn-secondary" type="button">🔊 Speak Question</button>
       <button id="btnDictate" class="btn-secondary" type="button">🎙️ Speak Answer (Live Mic)</button>
       <button id="btnSendTranscript" class="btn-success" type="button" style="display:none;">➕ Insert Spoken Text</button>
@@ -283,7 +283,7 @@
   let graceUntil = 0;
   let mutedStreak = 0;
   let timerInterval = null;
-  let remainingSeconds = 180;
+  let remainingSeconds = 120;
   let currentTimerKey = "";
   let timeUpSentForKey = "";
 
@@ -678,7 +678,7 @@
     qTimerBadge.style.display = "inline-flex";
     if (qKey !== currentTimerKey) {
       currentTimerKey = qKey;
-      remainingSeconds = typeof serverRemaining === "number" ? Math.max(1, Math.min(180, serverRemaining)) : 180;
+      remainingSeconds = typeof serverRemaining === "number" ? Math.max(1, Math.min(120, serverRemaining)) : 120;
       renderTimerBadge();
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(function () {

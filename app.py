@@ -728,7 +728,7 @@ def _advance_or_finish_interview(
 
 
 def render_interview_room(db: DatabaseManager) -> None:
-    """Interview Room with live AI Interviewer, Camera/Mic/Screen Proctor, 3-min timer, and auto-advance."""
+    """Interview Room with live AI Interviewer, Camera/Mic/Screen Proctor, 2-min timer, and auto-advance."""
     st.header("Interview Room")
 
     if st.session_state.terminated_reason:
@@ -776,7 +776,7 @@ def render_interview_room(db: DatabaseManager) -> None:
         st.session_state[transcript_key] = ""
 
     elapsed_sec = int(max(0, time.time() - st.session_state.get("question_started_at", time.time())))
-    seconds_remaining = max(0, 180 - elapsed_sec)
+    seconds_remaining = max(0, 120 - elapsed_sec)
 
     ai_intro = build_question_intro(idx + 1, total, question)
     intro_key = f"{session_id}_{idx}"
@@ -844,22 +844,22 @@ def render_interview_room(db: DatabaseManager) -> None:
                             allow_external_ai=st.session_state.allow_external_ai,
                         )
                         st.session_state.last_submitted_banner = (
-                            f"⏱️ 3:00 Time's Up on Question {idx + 1}! Your answer was auto-submitted "
+                            f"⏱️ 2:00 Time's Up on Question {idx + 1}! Your answer was auto-submitted "
                             f"(Score: {evaluation['total_score']:.1f}/100)."
                         )
                     except ValueError:
                         st.session_state.last_submitted_banner = (
-                            f"⏱️ 3:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
+                            f"⏱️ 2:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
                         )
                 else:
                     db.save_assistant_message(
                         session_id=session_id,
                         speaker="ai_interviewer",
-                        message=f"3-minute timer expired on Question {idx + 1}; moved to next question.",
+                        message=f"2-minute timer expired on Question {idx + 1}; moved to next question.",
                         question_id=question["question_id"],
                     )
                     st.session_state.last_submitted_banner = (
-                        f"⏱️ 3:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
+                        f"⏱️ 2:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
                     )
                 _advance_or_finish_interview(db, session_id, idx, total)
 
@@ -980,14 +980,14 @@ def render_interview_room(db: DatabaseManager) -> None:
             height=205,
             placeholder=(
                 "Type your answer here—or click Speak Answer (Live Mic) above to fill this box automatically. "
-                "You have 3:00 per question; submitting automatically moves to the next question."
+                "You have 2:00 per question; submitting automatically moves to the next question."
             ),
         )
         word_cnt = len(answer_text.split()) if answer_text.strip() else 0
         rem_m, rem_s = divmod(seconds_remaining, 60)
         st.caption(
-            f"Draft length: **{word_cnt} words** • Time remaining: **{rem_m:02d}:{rem_s:02d} / 03:00** "
-            "(auto-advances when submitted or when 3:00 ends)"
+            f"Draft length: **{word_cnt} words** • Time remaining: **{rem_m:02d}:{rem_s:02d} / 02:00** "
+            "(auto-advances when submitted or when 2:00 ends)"
         )
 
         bcol1, bcol2, bcol3 = st.columns([2.2, 1.2, 0.8])
