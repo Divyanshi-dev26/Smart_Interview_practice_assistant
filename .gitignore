@@ -1,0 +1,39 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# Database files with user data
+*.db
+*.sqlite
+*.sqlite3
+data/users_store.json
+
+# Uploaded resumes and temporary audio
+uploads/
+tmp/
+
+# Generated private reports
+reports/*.html
+reports/*.json
+reports/*.txt
+reports/*.md
+!reports/.gitkeep
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,94 @@
+{
+  "roles": {
+    "Python Developer": {
+      "skills": {
+        "Python": ["python", "python3", "py"],
+        "Object-Oriented Programming": ["oop", "object-oriented", "classes", "inheritance", "polymorphism"],
+        "Django": ["django", "drf", "django rest framework"],
+        "Flask": ["flask"],
+        "FastAPI": ["fastapi"],
+        "Data Structures & Algorithms": ["data structures", "algorithms", "linked list", "hash map", "recursion"],
+        "Testing (pytest/unittest)": ["pytest", "unittest", "unit testing", "tdd"],
+        "Asyncio / Concurrency": ["asyncio", "async", "threading", "multiprocessing", "gil"],
+        "APIs & REST": ["rest", "restful", "api", "json", "http"],
+        "SQL / Databases": ["sql", "sqlite", "postgresql", "mysql", "orm", "sqlalchemy"]
+      },
+      "recommended_topics": [
+        "Python data model, mutability, and memory management",
+        "Decorators, generators, and context managers",
+        "Concurrency (GIL, threading vs multiprocessing, asyncio)",
+        "Testing and error handling best practices"
+      ]
+    },
+    "Web Developer": {
+      "skills": {
+        "HTML5": ["html", "html5", "semantic html"],
+        "CSS3": ["css", "css3", "flexbox", "grid", "tailwind", "bootstrap"],
+        "JavaScript": ["javascript", "js", "es6", "dom"],
+        "TypeScript": ["typescript", "ts"],
+        "React": ["react", "reactjs", "next.js", "nextjs", "hooks"],
+        "Node.js": ["node", "nodejs", "node.js", "express"],
+        "RESTful APIs": ["rest", "api", "http", "cors", "graphql"],
+        "Authentication & Security": ["jwt", "oauth", "xss", "csrf", "https", "cookies"],
+        "Git & Version Control": ["git", "github", "gitlab", "version control"],
+        "Responsive Design": ["responsive", "media queries", "accessibility", "a11y"]
+      },
+      "recommended_topics": [
+        "HTTP lifecycle, status codes, and REST API design",
+        "JavaScript event loop, promises, and async/await",
+        "Browser storage, CORS, XSS, and CSRF prevention",
+        "Component architecture and state management"
+      ]
+    },
+    "Data Analyst": {
+      "skills": {
+        "SQL": ["sql", "joins", "window functions", "postgresql", "mysql", "sqlite"],
+        "Pandas": ["pandas", "dataframe"],
+        "NumPy": ["numpy"],
+        "Excel / Spreadsheets": ["excel", "vlookup", "pivot table", "xlookup"],
+        "Data Visualization": ["tableau", "power bi", "powerbi", "matplotlib", "seaborn", "plotly"],
+        "Statistics": ["statistics", "probability", "hypothesis testing", "p-value", "regression", "a/b testing"],
+        "Data Cleaning": ["data cleaning", "etl", "missing values", "outliers", "normalization"],
+        "Python / R": ["python", "r programming", "rstudio", "jupyter"]
+      },
+      "recommended_topics": [
+        "SQL joins, aggregations, and window functions",
+        "Handling missing values, outliers, and skewed distributions",
+        "A/B testing, hypothesis testing, and KPI design",
+        "Translating analytical findings for stakeholders"
+      ]
+    },
+    "Java Developer": {
+      "skills": {
+        "Java": ["java", "jdk", "jvm", "jre"],
+        "Spring Boot": ["spring", "spring boot", "spring mvc", "dependency injection"],
+        "Object-Oriented Design": ["oop", "interface", "abstract class", "solid", "design patterns"],
+        "Collections Framework": ["collections", "hashmap", "arraylist", "treemap", "stream api"],
+        "Multithreading": ["multithreading", "concurrency", "executorservice", "synchronized"],
+        "SQL & JDBC / Hibernate": ["hibernate", "jpa", "jdbc", "sql"],
+        "Build Tools (Maven/Gradle)": ["maven", "gradle"],
+        "JUnit / Testing": ["junit", "mockito", "unit testing"]
+      },
+      "recommended_topics": [
+        "JVM architecture, garbage collection, and memory areas",
+        "Collections internals (HashMap, equals/hashCode contract)",
+        "Interfaces vs abstract classes and SOLID principles",
+        "Exception handling, streams, and concurrency"
+      ]
+    },
+    "HR / Behavioural": {
+      "skills": {
+        "Teamwork & Collaboration": ["teamwork", "collaboration", "cross-functional", "team player"],
+        "Communication": ["communication", "presentation", "stakeholder", "documentation"],
+        "Leadership": ["leadership", "mentoring", "ownership", "initiative"],
+        "Problem Solving": ["problem solving", "troubleshooting", "debugging", "critical thinking"],
+        "Agile / Scrum": ["agile", "scrum", "kanban", "sprint"]
+      },
+      "recommended_topics": [
+        "Structuring answers using the STAR method (Situation, Task, Action, Result)",
+        "Handling conflict, tight deadlines, and constructive feedback",
+        "Demonstrating ownership, adaptability, and teamwork"
+      ]
+    }
+  }
+}

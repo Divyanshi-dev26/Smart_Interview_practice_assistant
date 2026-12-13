@@ -1,0 +1,977 @@
+[
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between a list and a tuple in Python, and when would you use each?",
+    "expected_concepts": [
+      {"name": "Mutability", "synonyms": ["mutable", "immutable", "cannot be changed", "modified in place", "modifiability"]},
+      {"name": "Syntax", "synonyms": ["square brackets", "parentheses", "[]", "()"]},
+      {"name": "Performance and memory", "synonyms": ["faster", "memory", "lightweight", "smaller footprint", "overhead"]},
+      {"name": "Use cases", "synonyms": ["fixed data", "dictionary key", "hashable", "dynamic collection", "append", "remove"]}
+    ],
+    "reference_outline": "A list is mutable, written with square brackets, and supports adding, removing, or changing items dynamically. A tuple is immutable, written with parentheses, uses less memory, and is slightly faster to iterate over. Use lists when the collection changes over time, and use tuples for fixed records or when you need a hashable key for a dictionary or set."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "How does a Python dictionary work, and why are key lookups fast?",
+    "expected_concepts": [
+      {"name": "Key-value mapping", "synonyms": ["key-value", "key value", "mapping", "associative"]},
+      {"name": "Hash table", "synonyms": ["hash table", "hashing", "hash function", "hash"]},
+      {"name": "Average O(1) lookup", "synonyms": ["o(1)", "constant time", "fast lookup"]},
+      {"name": "Hashable keys", "synonyms": ["hashable", "immutable keys", "strings", "tuples", "unique keys"]}
+    ],
+    "reference_outline": "A Python dictionary stores key-value pairs using an underlying hash table. When a key is inserted or looked up, Python computes its hash value to jump directly to a memory slot, giving average O(1) constant-time lookup. Because slots depend on consistent hashes, dictionary keys must be unique and hashable, such as strings, numbers, or tuples of immutable values."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Explain the difference between '==' and 'is' in Python with a brief example.",
+    "expected_concepts": [
+      {"name": "Value equality (==)", "synonyms": ["value equality", "same value", "contents", "equal values", "__eq__"]},
+      {"name": "Identity check (is)", "synonyms": ["identity", "memory address", "same object", "id()", "reference"]},
+      {"name": "None comparison", "synonyms": ["is none", "none", "singleton"]},
+      {"name": "Example", "synonyms": ["for example", "e.g.", "a == b", "two lists", "[1, 2]"]}
+    ],
+    "reference_outline": "The '==' operator checks value equality, meaning whether two objects have the same data. The 'is' operator checks object identity, meaning whether two variables point to the exact same object in memory. For example, two separate lists [1, 2] and [1, 2] are equal with '==', but 'is' returns False; 'is' is commonly used when checking 'x is None'."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What are list comprehensions in Python, and what benefits do they provide?",
+    "expected_concepts": [
+      {"name": "Concise syntax", "synonyms": ["concise", "single line", "compact", "readable", "shorter"]},
+      {"name": "Iterable transformation", "synonyms": ["transform", "iterate", "iterable", "expression", "for loop"]},
+      {"name": "Optional filtering", "synonyms": ["filter", "if condition", "conditional"]},
+      {"name": "Readability trade-off", "synonyms": ["nested", "readability", "overly complex", "generator expression"]}
+    ],
+    "reference_outline": "A list comprehension is a concise syntax for creating a new list by applying an expression to each item in an iterable, optionally filtering items with an if condition. For example, [x * 2 for x in nums if x > 0] replaces a multi-line loop and append call, improving clarity and speed, though deeply nested comprehensions can hurt readability."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "How do try, except, else, and finally blocks work in Python exception handling?",
+    "expected_concepts": [
+      {"name": "try block", "synonyms": ["try", "risky code", "might raise"]},
+      {"name": "except block", "synonyms": ["except", "catch", "handle error", "specific exception"]},
+      {"name": "else block", "synonyms": ["else", "no exception", "succeeds"]},
+      {"name": "finally block", "synonyms": ["finally", "always runs", "cleanup", "close resources"]}
+    ],
+    "reference_outline": "Code that might raise an error goes in the try block, and matching except blocks catch and handle specific exceptions. The optional else block runs only if no exception occurred in try, keeping normal continuation separate from error handling. The finally block always executes regardless of whether an exception happened, making it ideal for cleanup like closing files or connections."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What is a Python decorator, and how would you implement one that logs function execution?",
+    "expected_concepts": [
+      {"name": "Higher-order function", "synonyms": ["takes a function", "returns a function", "higher-order", "callable", "wrapper"]},
+      {"name": "Closure and @ syntax", "synonyms": ["closure", "@", "syntactic sugar", "inner function"]},
+      {"name": "*args and **kwargs", "synonyms": ["*args", "**kwargs", "arbitrary arguments"]},
+      {"name": "functools.wraps", "synonyms": ["functools.wraps", "wraps", "metadata", "__name__"]}
+    ],
+    "reference_outline": "A decorator is a higher-order function that takes another function, wraps it with extra behaviour, and returns a new callable using the @decorator syntax. Inside the decorator, a wrapper function accepts *args and **kwargs, logs before or after calling the original function, and returns its result. Using @functools.wraps preserves the original function's name and docstring."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain generators and the 'yield' keyword in Python. Why are they useful for large datasets?",
+    "expected_concepts": [
+      {"name": "Lazy evaluation", "synonyms": ["lazy", "on demand", "one item at a time", "on the fly"]},
+      {"name": "yield pauses state", "synonyms": ["yield", "pauses", "resumes", "state", "local variables"]},
+      {"name": "Memory efficiency", "synonyms": ["memory efficient", "low memory", "without storing", "large files", "streams"]},
+      {"name": "Iterator protocol", "synonyms": ["iterator", "next()", "StopIteration", "single pass"]}
+    ],
+    "reference_outline": "A generator function uses the yield keyword instead of return to produce items lazily, one at a time. Each time yield is reached, the function pauses and preserves its local state until the next value is requested via next() or a loop. Because values are not materialized all at once in memory, generators are ideal for processing large files or infinite streams."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What are context managers in Python, and how do you create a custom one?",
+    "expected_concepts": [
+      {"name": "with statement", "synonyms": ["with statement", "with ", "resource management"]},
+      {"name": "Automatic cleanup", "synonyms": ["cleanup", "release", "close", "even if an error", "exception"]},
+      {"name": "__enter__ and __exit__", "synonyms": ["__enter__", "__exit__", "enter", "exit"]},
+      {"name": "contextlib", "synonyms": ["contextlib", "@contextmanager", "yield"]}
+    ],
+    "reference_outline": "Context managers manage setup and teardown of resources such as files, locks, or database connections using the 'with' statement so cleanup runs even when exceptions occur. You can implement one as a class defining __enter__ and __exit__ methods, or more concisely by decorating a generator function with @contextlib.contextmanager around a yield statement."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain shallow copy versus deep copy in Python and when each causes bugs.",
+    "expected_concepts": [
+      {"name": "Shallow copy", "synonyms": ["shallow copy", "copy.copy", "top-level", "references nested"]},
+      {"name": "Deep copy", "synonyms": ["deep copy", "copy.deepcopy", "recursively", "independent"]},
+      {"name": "Nested mutable objects", "synonyms": ["nested", "list of lists", "mutable", "shared reference"]},
+      {"name": "Side-effect bug", "synonyms": ["mutating", "affects original", "unintended", "side effect"]}
+    ],
+    "reference_outline": "A shallow copy (copy.copy or list.copy) creates a new outer container but keeps references to the original nested objects. Modifying a nested mutable element like an inner list updates both the copy and the original, which is a common bug. A deep copy (copy.deepcopy) recursively duplicates nested objects so changes are completely isolated."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain object-oriented programming principles in Python (encapsulation, inheritance, and polymorphism) with an example.",
+    "expected_concepts": [
+      {"name": "Encapsulation", "synonyms": ["encapsulation", "bundle data", "private", "_attribute", "methods"]},
+      {"name": "Inheritance", "synonyms": ["inheritance", "subclass", "parent class", "super()", "reuse"]},
+      {"name": "Polymorphism", "synonyms": ["polymorphism", "same interface", "duck typing", "override"]},
+      {"name": "Concrete example", "synonyms": ["for example", "class ", "def ", "shape", "animal", "vehicle"]}
+    ],
+    "reference_outline": "Encapsulation groups data and methods inside a class and signals internal state with naming conventions like a leading underscore or properties. Inheritance lets a child class reuse and extend a parent class using super(). Polymorphism allows different classes to share the same method interface or duck-typed behaviour, such as different Shape subclasses each implementing area()."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "What is the Global Interpreter Lock (GIL) in CPython, and how do you choose between threading, multiprocessing, and asyncio?",
+    "expected_concepts": [
+      {"name": "GIL definition", "synonyms": ["global interpreter lock", "gil", "one thread", "bytecode", "reference counting"]},
+      {"name": "Threading for I/O-bound", "synonyms": ["threading", "i/o-bound", "io bound", "network", "disk", "releases gil"]},
+      {"name": "Multiprocessing for CPU-bound", "synonyms": ["multiprocessing", "cpu-bound", "cpu bound", "separate processes", "multiple cores"]},
+      {"name": "Asyncio event loop", "synonyms": ["asyncio", "event loop", "coroutines", "cooperative", "single thread", "high concurrency"]}
+    ],
+    "reference_outline": "The GIL is a mutex in CPython that allows only one thread to execute Python bytecode at a time to protect memory management and reference counting. Because I/O operations release the GIL, threading and asyncio work well for I/O-bound workloads, with asyncio scaling efficiently to many concurrent connections on a single thread. For CPU-bound work, multiprocessing bypasses the GIL by running separate processes across CPU cores."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How does Python's garbage collection and memory management work?",
+    "expected_concepts": [
+      {"name": "Reference counting", "synonyms": ["reference count", "refcount", "sys.getrefcount", "zero"]},
+      {"name": "Cyclic garbage collector", "synonyms": ["cyclic", "reference cycle", "gc module", "circular reference"]},
+      {"name": "Generations", "synonyms": ["generations", "gen 0", "generational", "three generations"]},
+      {"name": "Memory leaks or del", "synonyms": ["__del__", "weakref", "memory leak", "pymalloc"]}
+    ],
+    "reference_outline": "CPython primarily manages memory through reference counting: every object tracks how many references point to it and is freed immediately when that count drops to zero. Because reference counting alone cannot reclaim circular references, Python includes a generational cyclic garbage collector that periodically inspects container objects across three generations. Tools like weakref help avoid reference cycles."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Explain Python's descriptor protocol and how properties or methods rely on it.",
+    "expected_concepts": [
+      {"name": "Descriptor methods", "synonyms": ["__get__", "__set__", "__delete__"]},
+      {"name": "Data vs non-data descriptors", "synonyms": ["data descriptor", "non-data descriptor", "lookup order", "__dict__"]},
+      {"name": "Built-in examples", "synonyms": ["property", "classmethod", "staticmethod", "bound method"]},
+      {"name": "Validation or lazy attribute use case", "synonyms": ["validation", "reusable", "attribute access", "computed"]}
+    ],
+    "reference_outline": "A descriptor is any object that implements __get__, __set__, or __delete__ to customize attribute access on another class. Data descriptors (defining __set__ or __delete__) take precedence over an instance's __dict__, while non-data descriptors (only __get__) have lower precedence. Built-in features like @property, @staticmethod, @classmethod, and regular bound methods are all implemented using descriptors."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "What is Method Resolution Order (MRO) in Python, and how does super() work with multiple inheritance?",
+    "expected_concepts": [
+      {"name": "C3 linearization", "synonyms": ["c3", "linearization", "mro", "__mro__"]},
+      {"name": "Diamond problem", "synonyms": ["diamond", "multiple inheritance", "base class once"]},
+      {"name": "super() delegates along MRO", "synonyms": ["super()", "next class", "cooperative", "mro order"]},
+      {"name": "Inspection", "synonyms": [".mro()", "__mro__", "predictable order"]}
+    ],
+    "reference_outline": "Method Resolution Order defines the exact sequence Python searches classes when resolving attributes or methods in an inheritance hierarchy. Python uses C3 linearization to preserve subclass precedence and ensure shared base classes in diamond inheritance are visited only once. Calling super() delegates to the next class in the MRO of the runtime instance, not simply the lexical parent class."
+  },
+  {
+    "role": "Python Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How would you profile and optimize a slow Python data-processing script?",
+    "expected_concepts": [
+      {"name": "Measure before optimizing", "synonyms": ["profile", "cprofile", "timeit", "bottleneck", "measure"]},
+      {"name": "Algorithm and data structures", "synonyms": ["algorithm", "complexity", "set", "dict", "o(n)"]},
+      {"name": "Vectorization / C extensions", "synonyms": ["numpy", "pandas", "vectoriz", "built-in", "c extension"]},
+      {"name": "Caching / concurrency / generators", "synonyms": ["lru_cache", "generator", "multiprocessing", "batch", "memory"]}
+    ],
+    "reference_outline": "First, profile the script using cProfile, line_profiler, or timeit to locate actual bottlenecks instead of guessing. Next, improve algorithmic complexity—for example replacing repeated list membership checks with sets or dictionaries—and push heavy loops into built-ins or vectorized NumPy/Pandas operations. Finally, apply generators to reduce memory pressure, lru_cache for repeated pure computations, or multiprocessing for CPU-heavy batches."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is semantic HTML, and why does it matter for accessibility and SEO?",
+    "expected_concepts": [
+      {"name": "Meaningful tags", "synonyms": ["meaning", "header", "nav", "main", "article", "footer", "section"]},
+      {"name": "Accessibility", "synonyms": ["accessibility", "screen reader", "assistive", "keyboard", "landmarks"]},
+      {"name": "SEO", "synonyms": ["seo", "search engine", "indexing", "crawler"]},
+      {"name": "Maintainability", "synonyms": ["readable", "maintainable", "div soup", "structure"]}
+    ],
+    "reference_outline": "Semantic HTML uses tags like header, nav, main, article, and footer that describe the role of content rather than generic div or span elements. Screen readers and assistive technologies rely on these landmarks to let users navigate pages efficiently. Search engines also use semantic structure to understand content hierarchy, and developers benefit from cleaner, easier-to-maintain markup."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Explain the CSS Box Model and the difference between box-sizing: content-box and border-box.",
+    "expected_concepts": [
+      {"name": "Box model layers", "synonyms": ["content", "padding", "border", "margin"]},
+      {"name": "content-box", "synonyms": ["content-box", "adds padding", "default", "wider"]},
+      {"name": "border-box", "synonyms": ["border-box", "includes padding", "includes border", "predictable"]},
+      {"name": "Layout impact", "synonyms": ["width", "height", "responsive", "overflow"]}
+    ],
+    "reference_outline": "Every HTML element in CSS is rendered as a rectangular box consisting of content, padding, border, and margin from inside out. With the default box-sizing: content-box, width and height apply only to the content, so padding and borders increase the total rendered size. With box-sizing: border-box, width and height include content, padding, and border, making responsive layouts much more predictable."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between var, let, and const in JavaScript?",
+    "expected_concepts": [
+      {"name": "Scope", "synonyms": ["function scope", "block scope", "block-scoped", "curly braces"]},
+      {"name": "Reassignment", "synonyms": ["reassign", "cannot be reassigned", "constant", "mutable object"]},
+      {"name": "Hoisting and TDZ", "synonyms": ["hoisting", "temporal dead zone", "tdz", "undefined", "referenceerror"]},
+      {"name": "Best practice", "synonyms": ["prefer const", "avoid var", "let when needed"]}
+    ],
+    "reference_outline": "var is function-scoped, hoisted with an initial value of undefined, and allows redeclaration, which can cause subtle bugs. let and const are block-scoped and stay in the temporal dead zone until their declaration is evaluated. let allows reassignment, whereas const prevents reassigning the variable binding itself (though properties of a const object can still be mutated)."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What are HTTP methods like GET, POST, PUT, PATCH, and DELETE, and what do common status codes mean?",
+    "expected_concepts": [
+      {"name": "CRUD mapping", "synonyms": ["get", "post", "put", "patch", "delete", "read", "create", "update"]},
+      {"name": "PUT vs PATCH", "synonyms": ["full replace", "partial update", "idempotent"]},
+      {"name": "2xx / 3xx / 4xx / 5xx codes", "synonyms": ["200", "201", "400", "401", "404", "500", "client error", "server error"]},
+      {"name": "RESTful semantics", "synonyms": ["stateless", "resource", "rest"]}
+    ],
+    "reference_outline": "GET retrieves a resource, POST creates a resource or triggers an action, PUT replaces a resource, PATCH applies a partial update, and DELETE removes it. HTTP status codes communicate outcomes: 2xx (like 200 OK, 201 Created) indicates success, 4xx (like 400 Bad Request, 401 Unauthorized, 404 Not Found) signals client errors, and 5xx (like 500) signals server failures."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Compare localStorage, sessionStorage, and HTTP cookies.",
+    "expected_concepts": [
+      {"name": "Persistence lifetime", "synonyms": ["persists", "tab closes", "expires", "expiration", "session"]},
+      {"name": "Sent with HTTP requests", "synonyms": ["sent to server", "http header", "every request", "client-only"]},
+      {"name": "Storage capacity", "synonyms": ["4kb", "5mb", "capacity", "size limit"]},
+      {"name": "Security flags", "synonyms": ["httponly", "secure", "samesite", "xss", "authentication"]}
+    ],
+    "reference_outline": "localStorage stores data in the browser with no expiration, while sessionStorage lasts only for the current browser tab session; neither is automatically sent to the server, and both hold roughly 5 MB. Cookies are smaller (around 4 KB), support expiration dates, and are automatically sent on matching HTTP requests. Sensitive session tokens belong in HttpOnly, Secure, SameSite cookies rather than localStorage to reduce XSS exposure."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain the JavaScript event loop, call stack, microtask queue, and macrotask queue.",
+    "expected_concepts": [
+      {"name": "Call stack", "synonyms": ["call stack", "single-threaded", "synchronous"]},
+      {"name": "Web APIs / callbacks", "synonyms": ["web api", "settimeout", "async", "non-blocking"]},
+      {"name": "Microtasks vs macrotasks", "synonyms": ["microtask", "macrotask", "promise", "queue", "priority"]},
+      {"name": "Execution order", "synonyms": ["drain microtasks", "before next render", "after call stack"]}
+    ],
+    "reference_outline": "JavaScript executes synchronous code on a single call stack. Asynchronous operations like timers or fetch delegate to browser or runtime APIs and place callbacks into task queues once complete. Whenever the call stack empties, the event loop drains the entire microtask queue (such as Promise .then callbacks) before taking the next macrotask (such as setTimeout)."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What is CORS (Cross-Origin Resource Sharing), why does it exist, and how do servers configure it safely?",
+    "expected_concepts": [
+      {"name": "Same-Origin Policy", "synonyms": ["same-origin", "origin", "protocol", "domain", "port"]},
+      {"name": "Browser security", "synonyms": ["browser", "protect user", "malicious site", "cross-origin"]},
+      {"name": "CORS headers and preflight", "synonyms": ["access-control-allow-origin", "preflight", "options", "headers"]},
+      {"name": "Safe configuration", "synonyms": ["allowlist", "whitelist", "wildcard", "credentials"]}
+    ],
+    "reference_outline": "CORS is a mechanism that lets servers relax the browser's Same-Origin Policy, which normally blocks scripts on one origin (scheme, host, port) from reading responses from another. For non-simple requests, the browser sends an OPTIONS preflight request first. Servers should configure Access-Control-Allow-Origin with explicit trusted origins instead of '*' especially when credentials are allowed."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Compare XSS (Cross-Site Scripting) and CSRF (Cross-Site Request Forgery), and how do you defend against each?",
+    "expected_concepts": [
+      {"name": "XSS definition", "synonyms": ["xss", "cross-site scripting", "inject script", "malicious javascript"]},
+      {"name": "XSS defenses", "synonyms": ["escape", "sanitize", "csp", "content security policy", "httponly"]},
+      {"name": "CSRF definition", "synonyms": ["csrf", "cross-site request forgery", "forged request", "cookies automatically"]},
+      {"name": "CSRF defenses", "synonyms": ["csrf token", "samesite", "origin check", "custom header"]}
+    ],
+    "reference_outline": "XSS occurs when untrusted input is executed as JavaScript in a user's browser; defend against it by context-aware output encoding, sanitizing HTML, enforcing Content Security Policy (CSP), and marking session cookies HttpOnly. CSRF tricks an authenticated user's browser into sending unintended state-changing requests; defend against it using SameSite cookies, anti-CSRF tokens, and checking Origin/Referer headers."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "In React (or component-based UIs), how do state and props differ, and what causes unnecessary re-renders?",
+    "expected_concepts": [
+      {"name": "Props vs state", "synonyms": ["props", "parent", "read-only", "state", "internal", "mutable"]},
+      {"name": "Re-render triggers", "synonyms": ["state change", "parent re-renders", "context", "new reference"]},
+      {"name": "Optimization tools", "synonyms": ["memo", "usememo", "usecallback", "key prop", "lift state"]},
+      {"name": "Immutability", "synonyms": ["immutable", "shallow comparison", "new object"]}
+    ],
+    "reference_outline": "Props are read-only inputs passed down from a parent component, whereas state is internal data managed by a component that triggers a re-render when updated. Unnecessary re-renders often happen when parent state updates recreate object/function references passed to children or when state sits too high in the tree. Keeping state local, using stable keys, and applying React.memo, useMemo, or useCallback selectively helps avoid wasted work."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What is REST API pagination, filtering, and rate limiting, and why are they important?",
+    "expected_concepts": [
+      {"name": "Pagination types", "synonyms": ["pagination", "offset", "limit", "cursor", "page"]},
+      {"name": "Filtering and sorting", "synonyms": ["query parameters", "filter", "sort", "search"]},
+      {"name": "Rate limiting", "synonyms": ["rate limit", "429", "throttle", "abuse", "dos"]},
+      {"name": "Performance and UX", "synonyms": ["payload size", "latency", "scalability", "bandwidth"]}
+    ],
+    "reference_outline": "Pagination splits large datasets into manageable chunks using offset/limit or cursor-based tokens, preventing huge payloads and database timeouts. Query-parameter filtering and sorting let clients request only relevant records. Rate limiting caps request frequency per user or IP (returning HTTP 429 Too Many Requests) to protect server availability from spikes or abuse."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Compare Server-Side Rendering (SSR), Client-Side Rendering (CSR), and Static Site Generation (SSG).",
+    "expected_concepts": [
+      {"name": "CSR", "synonyms": ["client-side", "csr", "spa", "javascript bundle", "browser renders"]},
+      {"name": "SSR", "synonyms": ["server-side", "ssr", "rendered per request", "ttfb", "hydration"]},
+      {"name": "SSG", "synonyms": ["static", "ssg", "build time", "cdn", "cacheable"]},
+      {"name": "Trade-offs", "synonyms": ["seo", "dynamic data", "latency", "fcp", "server load"]}
+    ],
+    "reference_outline": "CSR ships a minimal HTML shell and renders the UI in the browser via JavaScript, which simplifies static hosting but can hurt initial load time and SEO. SSR generates HTML on the server per request and hydrates on the client, improving first contentful paint and SEO for dynamic data at the cost of server compute. SSG pre-renders pages at build time so they can be served globally from a CDN, ideal for content that changes infrequently."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How would you optimize Core Web Vitals (LCP, INP, CLS) on a slow web application?",
+    "expected_concepts": [
+      {"name": "LCP optimization", "synonyms": ["lcp", "largest contentful paint", "preload", "image optimization", "cdn", "critical css"]},
+      {"name": "INP / responsiveness", "synonyms": ["inp", "fid", "main thread", "code splitting", "long tasks", "debounce"]},
+      {"name": "CLS / layout shift", "synonyms": ["cls", "cumulative layout shift", "width and height", "reserve space", "font-display"]},
+      {"name": "Measurement", "synonyms": ["lighthouse", "devtools", "web vitals", "rum", "measure"]}
+    ],
+    "reference_outline": "First measure real-user and lab metrics with Lighthouse and Chrome DevTools. Improve LCP by compressing and preloading hero images, serving assets over a CDN, and cutting render-blocking CSS/JS. Reduce INP by splitting bundles and breaking up long main-thread JavaScript tasks. Prevent CLS by setting explicit width/height attributes on media, reserving space for dynamic banners, and configuring font-display."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Compare JWT-based authentication with server-side session authentication, including revocation and security trade-offs.",
+    "expected_concepts": [
+      {"name": "Stateless JWT", "synonyms": ["jwt", "stateless", "signed", "payload", "claims"]},
+      {"name": "Stateful sessions", "synonyms": ["session id", "redis", "database", "server memory", "stateful"]},
+      {"name": "Revocation challenge", "synonyms": ["revoke", "logout", "short expiry", "refresh token", "blocklist"]},
+      {"name": "Storage security", "synonyms": ["httponly", "cookie", "xss", "csrf", "secret key"]}
+    ],
+    "reference_outline": "Server-side sessions store state in a database or Redis and send an opaque session ID cookie, making immediate logout and revocation trivial. JWTs are self-contained signed tokens verified without a database lookup, which scales easily across services, but cannot be immediately revoked before expiry without maintaining a denylist or short-lived access tokens paired with revocable refresh tokens. Both should be stored in HttpOnly Secure cookies."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How do HTTP caching headers (Cache-Control, ETag, Last-Modified) and CDNs work together?",
+    "expected_concepts": [
+      {"name": "Cache-Control directives", "synonyms": ["cache-control", "max-age", "no-store", "no-cache", "public", "private", "immutable"]},
+      {"name": "Conditional validation", "synonyms": ["etag", "if-none-match", "304", "last-modified", "revalidation"]},
+      {"name": "CDN edge caching", "synonyms": ["cdn", "edge", "cache invalidation", "origin"]},
+      {"name": "Cache busting", "synonyms": ["content hash", "filename", "versioned", "cache bust"]}
+    ],
+    "reference_outline": "Cache-Control dictates how long browsers and CDNs may reuse a response (max-age, public/private, immutable, no-store). When cached entries become stale, validators like ETag and Last-Modified allow conditional requests (If-None-Match) that return a lightweight 304 Not Modified if unchanged. Combining fingerprinted asset filenames with long immutable Cache-Control headers lets CDNs serve static assets rapidly without stale code bugs."
+  },
+  {
+    "role": "Web Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Explain how WebSockets differ from HTTP polling and Server-Sent Events (SSE), and when to use each.",
+    "expected_concepts": [
+      {"name": "WebSockets", "synonyms": ["websocket", "full-duplex", "bidirectional", "persistent connection"]},
+      {"name": "Server-Sent Events", "synonyms": ["sse", "server-sent events", "unidirectional", "server to client", "http"]},
+      {"name": "Polling / long polling", "synonyms": ["polling", "long polling", "overhead", "repeated requests"]},
+      {"name": "Use-case selection", "synonyms": ["chat", "collaborative", "notifications", "live feed", "ticker"]}
+    ],
+    "reference_outline": "Short polling repeatedly opens HTTP requests on a timer, adding latency and header overhead. Server-Sent Events keep a standard HTTP connection open for unidirectional server-to-client updates like live notifications or progress feeds with built-in reconnection. WebSockets upgrade to a persistent full-duplex connection ideal for low-latency bidirectional apps like chat or multiplayer collaboration."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Explain the difference between INNER JOIN, LEFT JOIN, and FULL OUTER JOIN in SQL.",
+    "expected_concepts": [
+      {"name": "INNER JOIN", "synonyms": ["inner join", "matching rows", "both tables", "intersection"]},
+      {"name": "LEFT JOIN", "synonyms": ["left join", "all rows from left", "null", "unmatched"]},
+      {"name": "FULL OUTER JOIN", "synonyms": ["full outer", "full join", "all rows from both"]},
+      {"name": "Example scenario", "synonyms": ["for example", "customers", "orders", "null values"]}
+    ],
+    "reference_outline": "INNER JOIN returns only rows where the join key matches in both tables. LEFT JOIN returns every row from the left table and matching rows from the right table, filling unmatched right columns with NULL (useful for finding customers with zero orders). FULL OUTER JOIN preserves all rows from both tables, inserting NULLs wherever a match is missing."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between WHERE and HAVING in SQL?",
+    "expected_concepts": [
+      {"name": "WHERE filters rows", "synonyms": ["where", "individual rows", "before grouping", "row-level"]},
+      {"name": "HAVING filters groups", "synonyms": ["having", "after group by", "aggregated", "groups"]},
+      {"name": "Aggregate functions", "synonyms": ["sum", "count", "avg", "max", "min", "aggregate"]},
+      {"name": "Execution order", "synonyms": ["order of execution", "group by", "before", "after"]}
+    ],
+    "reference_outline": "WHERE filters individual rows before any grouping occurs and cannot reference aggregate functions like COUNT or SUM. HAVING filters grouped results after GROUP BY has been computed, so it can filter on aggregates such as HAVING COUNT(*) > 5. Using WHERE early reduces the data scanned before aggregation."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "When should you use the median instead of the mean to summarize a dataset?",
+    "expected_concepts": [
+      {"name": "Sensitivity to outliers", "synonyms": ["outlier", "extreme values", "sensitive", "robust"]},
+      {"name": "Skewed distributions", "synonyms": ["skew", "skewed", "income", "house prices", "asymmetric"]},
+      {"name": "Mean definition", "synonyms": ["average", "sum divided", "symmetric", "normal distribution"]},
+      {"name": "Example", "synonyms": ["for example", "salary", "income", "housing"]}
+    ],
+    "reference_outline": "The mean adds all values and divides by the count, so a few extreme outliers can pull it far away from a typical observation. The median is the middle value when data is sorted and is robust to outliers. Use the median for skewed distributions such as salaries or home prices, and use the mean for roughly symmetric data without extreme distortion."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "How do you handle missing values and duplicate rows during data cleaning?",
+    "expected_concepts": [
+      {"name": "Investigate cause", "synonyms": ["why missing", "mcar", "mar", "mnar", "understand", "source"]},
+      {"name": "Drop vs impute", "synonyms": ["drop", "remove", "impute", "mean", "median", "mode", "forward fill"]},
+      {"name": "Duplicate detection", "synonyms": ["duplicate", "drop_duplicates", "unique key", "distinct"]},
+      {"name": "Missingness indicator / bias", "synonyms": ["bias", "flag", "indicator", "data loss"]}
+    ],
+    "reference_outline": "First investigate why values are missing rather than blindly deleting rows, because non-random missingness introduces bias. Depending on the column and share missing, you can drop records, impute with median/mode or group-level statistics, or add a missingness flag. For duplicates, inspect primary keys or business rules before deduplicating so valid repeated transactions are not lost."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "How do you choose the right chart type (bar, line, scatter, histogram, box plot) for an analysis?",
+    "expected_concepts": [
+      {"name": "Bar chart", "synonyms": ["bar chart", "categorical", "compare categories"]},
+      {"name": "Line chart", "synonyms": ["line chart", "time series", "trend over time"]},
+      {"name": "Scatter plot", "synonyms": ["scatter", "relationship", "correlation", "two numeric"]},
+      {"name": "Histogram / box plot", "synonyms": ["histogram", "box plot", "distribution", "spread", "outliers"]}
+    ],
+    "reference_outline": "Choose charts based on the variables and question: bar charts compare discrete categories, line charts show trends across continuous time, and scatter plots reveal relationships or clusters between two numeric variables. Histograms and box plots show the distribution, spread, and outliers of a single numeric metric."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain SQL window functions (such as ROW_NUMBER, RANK, DENSE_RANK, and running totals) with a use case.",
+    "expected_concepts": [
+      {"name": "Preserves row granularity", "synonyms": ["without collapsing", "preserve rows", "unlike group by", "row-level"]},
+      {"name": "OVER, PARTITION BY, ORDER BY", "synonyms": ["over(", "partition by", "order by"]},
+      {"name": "Ranking differences", "synonyms": ["row_number", "rank", "dense_rank", "ties", "gaps"]},
+      {"name": "Use case", "synonyms": ["top n", "running total", "moving average", "deduplicate", "month-over-month"]}
+    ],
+    "reference_outline": "Window functions compute values across a set of rows related to the current row without collapsing rows like GROUP BY does, using OVER (PARTITION BY ... ORDER BY ...). ROW_NUMBER assigns unique sequence numbers, RANK leaves gaps after ties, and DENSE_RANK does not. Common uses include finding the top 3 products per category, deduplicating records, or calculating running totals."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What is a p-value in hypothesis testing, and what are common misconceptions about it?",
+    "expected_concepts": [
+      {"name": "Null hypothesis assumption", "synonyms": ["null hypothesis", "assuming null", "if h0 is true"]},
+      {"name": "Probability of observed or more extreme data", "synonyms": ["as extreme", "more extreme", "probability", "chance"]},
+      {"name": "Common misconception", "synonyms": ["not probability null is true", "effect size", "practical significance"]},
+      {"name": "Alpha threshold", "synonyms": ["alpha", "0.05", "significance level", "reject"]}
+    ],
+    "reference_outline": "A p-value is the probability of observing results at least as extreme as the sample data, assuming the null hypothesis is true. A small p-value (below alpha, often 0.05) provides evidence against the null hypothesis. Common misconceptions include treating it as the probability that the null hypothesis is true, or confusing statistical significance with practical effect size."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "How do you detect and handle outliers in a dataset without distorting valid business signals?",
+    "expected_concepts": [
+      {"name": "Detection methods", "synonyms": ["iqr", "interquartile", "z-score", "box plot", "percentile"]},
+      {"name": "Data error vs true extreme", "synonyms": ["data entry error", "valid", "whale", "fraud", "domain knowledge"]},
+      {"name": "Handling strategies", "synonyms": ["winsorize", "cap", "log transform", "separate segment", "robust"]},
+      {"name": "Impact check", "synonyms": ["sensitivity", "with and without", "document"]}
+    ],
+    "reference_outline": "Detect outliers visually with box plots or histograms and quantitatively using the IQR rule or z-scores (or median absolute deviation for skewed data). Before removing anything, check domain context to separate sensor/entry errors from genuine high-value cases like enterprise orders. Rather than deleting valid extremes, consider winsorizing, log transforms, robust statistics, or analyzing the analysis both with and without them."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What is the difference between correlation and causation, and how can spurious correlations happen?",
+    "expected_concepts": [
+      {"name": "Correlation", "synonyms": ["correlation", "move together", "linear", "pearson", "association"]},
+      {"name": "Causation", "synonyms": ["causation", "causes", "intervention", "experiment", "a/b test"]},
+      {"name": "Confounding variable", "synonyms": ["confounder", "confounding", "third variable", "lurking"]},
+      {"name": "Example", "synonyms": ["for example", "ice cream", "season", "temperature", "reverse causality"]}
+    ],
+    "reference_outline": "Correlation measures whether two variables move together, while causation means changing one directly produces a change in the other. Spurious correlations arise from confounding variables—like ice cream sales and drownings both rising in summer because of hot weather—or reverse causality. Establishing causation requires controlled experiments like A/B tests or rigorous causal inference."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "In Pandas, how do groupby(), merge(), and pivot_table() differ, and how do you avoid slow row-by-row loops?",
+    "expected_concepts": [
+      {"name": "groupby aggregation", "synonyms": ["groupby", "split-apply-combine", "aggregate", "summary"]},
+      {"name": "merge joins", "synonyms": ["merge", "join", "combine dataframes", "key column"]},
+      {"name": "pivot_table reshaping", "synonyms": ["pivot_table", "reshape", "cross-tab", "wide format"]},
+      {"name": "Vectorization", "synonyms": ["vectorized", "avoid iterrows", "numpy", "broadcast"]}
+    ],
+    "reference_outline": "groupby() follows split-apply-combine to aggregate metrics per category, merge() joins two DataFrames on matching keys like SQL joins, and pivot_table() reshapes and aggregates data into a two-dimensional summary matrix. To keep pipelines fast, replace Python loops or iterrows() with vectorized Pandas/NumPy operations."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How would you design, size, and evaluate an A/B test for a new website checkout flow?",
+    "expected_concepts": [
+      {"name": "Hypothesis and metrics", "synonyms": ["hypothesis", "primary metric", "conversion", "guardrail"]},
+      {"name": "Randomization and unit", "synonyms": ["random", "user-level", "control", "treatment", "split"]},
+      {"name": "Sample size and power", "synonyms": ["sample size", "power", "mde", "minimum detectable effect", "duration"]},
+      {"name": "Pitfalls", "synonyms": ["peeking", "novelty", "srm", "sample ratio mismatch", "multiple testing"]}
+    ],
+    "reference_outline": "Start with a clear hypothesis, one primary metric (e.g., checkout conversion rate), and guardrail metrics (e.g., error rate or latency). Randomize cleanly at the user level and run a power analysis using baseline rate, alpha, power (typically 80%), and minimum detectable effect to fix sample size and runtime (covering full weekly cycles). Avoid peeking early, verify there is no sample ratio mismatch, and segment results only as secondary exploration."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How do you diagnose a sudden 15% drop in daily active users (DAU) reported on a company dashboard?",
+    "expected_concepts": [
+      {"name": "Verify data quality first", "synonyms": ["logging", "pipeline", "etl", "broken", "tracking", "bug"]},
+      {"name": "Time and seasonality check", "synonyms": ["holiday", "weekend", "seasonality", "sudden", "gradual"]},
+      {"name": "Segment breakdown", "synonyms": ["segment", "platform", "ios", "android", "region", "channel", "cohort"]},
+      {"name": "Internal vs external factors", "synonyms": ["release", "deployment", "outage", "competitor", "marketing"]}
+    ],
+    "reference_outline": "First rule out measurement issues by checking ETL jobs, tracking SDK releases, and event volume anomalies. Next check whether the drop aligns with holidays, seasonality, or a specific timestamp. Then slice DAU by platform, app version, country, acquisition channel, and user tenure to isolate the affected segment, and correlate with recent product deployments, outages, or marketing changes."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How would you optimize a slow analytical SQL query running on a multi-million-row table?",
+    "expected_concepts": [
+      {"name": "Execution plan", "synonyms": ["explain", "execution plan", "query plan", "full table scan"]},
+      {"name": "Indexes and partitioning", "synonyms": ["index", "partition", "clustering", "sargable"]},
+      {"name": "Query structure", "synonyms": ["select *", "filter early", "cte", "subquery", "join order"]},
+      {"name": "Pre-aggregation", "synonyms": ["materialized view", "summary table", "aggregate"]}
+    ],
+    "reference_outline": "Inspect EXPLAIN / EXPLAIN ANALYZE to see where full table scans, expensive sorts, or bad join estimates occur. Avoid SELECT *, push WHERE filters early, and rewrite non-sargable predicates (like wrapping indexed columns in functions) so indexes or partitions are used. For repeated dashboard queries, consider composite indexes, partitioning by date, or materialized summary tables."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Explain Simpson's Paradox and why it matters when presenting segmented KPIs.",
+    "expected_concepts": [
+      {"name": "Reversal of trend", "synonyms": ["reverses", "opposite", "aggregated", "subgroup", "combined"]},
+      {"name": "Confounding / unequal group sizes", "synonyms": ["weight", "sample size", "confounding", "imbalance"]},
+      {"name": "Analytical lesson", "synonyms": ["segment", "domain context", "stratify"]},
+      {"name": "Example", "synonyms": ["for example", "admissions", "conversion", "hospital", "campaign"]}
+    ],
+    "reference_outline": "Simpson's Paradox happens when a trend appears in several separate subgroups but disappears or reverses when those groups are combined, usually due to a confounding variable and unequal subgroup sizes. For example, Campaign A can beat Campaign B in both mobile and desktop segments yet have a lower overall conversion rate if A mostly ran on lower-converting mobile traffic. Always inspect key segments before drawing conclusions from aggregate KPIs."
+  },
+  {
+    "role": "Data Analyst",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "What is cohort retention analysis, and how would you compute it in SQL or Python?",
+    "expected_concepts": [
+      {"name": "Cohort definition", "synonyms": ["cohort", "signup date", "first purchase", "acquisition month"]},
+      {"name": "Period offset", "synonyms": ["month 0", "days since", "period", "retention rate"]},
+      {"name": "SQL / Python steps", "synonyms": ["min(", "datediff", "date_trunc", "groupby", "pivot"]},
+      {"name": "Business insight", "synonyms": ["churn", "product-market fit", "onboarding", "ltv"]}
+    ],
+    "reference_outline": "Cohort retention groups users by a shared starting event (like signup week) and measures what percentage remain active in subsequent periods (Week 1, Week 2, etc.). In SQL or Pandas, find each user's cohort date using MIN(activity_date), compute the time offset between each activity and their cohort date, count distinct active users per (cohort, offset), and divide by cohort size. It reveals whether onboarding changes improve long-term retention."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between JDK, JRE, and JVM in Java?",
+    "expected_concepts": [
+      {"name": "JVM", "synonyms": ["jvm", "virtual machine", "bytecode", "platform independent"]},
+      {"name": "JRE", "synonyms": ["jre", "runtime", "libraries", "run java"]},
+      {"name": "JDK", "synonyms": ["jdk", "development kit", "javac", "compiler", "debugger"]},
+      {"name": "Containment relationship", "synonyms": ["jdk includes jre", "jre includes jvm", "superset"]}
+    ],
+    "reference_outline": "The JVM (Java Virtual Machine) executes compiled Java bytecode and provides platform independence ('write once, run anywhere'). The JRE (Java Runtime Environment) bundles the JVM with core standard libraries needed to run Java programs. The JDK (Java Development Kit) includes the JRE plus development tools like the javac compiler and debugger needed to build Java applications."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Compare String, StringBuilder, and StringBuffer in Java.",
+    "expected_concepts": [
+      {"name": "String immutability", "synonyms": ["immutable", "string pool", "new object"]},
+      {"name": "StringBuilder mutability", "synonyms": ["mutable", "stringbuilder", "not synchronized", "faster"]},
+      {"name": "StringBuffer thread safety", "synonyms": ["stringbuffer", "thread-safe", "synchronized"]},
+      {"name": "Use case", "synonyms": ["loop", "concatenation", "single thread", "multithread"]}
+    ],
+    "reference_outline": "String is immutable, so modifying it inside loops creates many temporary objects. StringBuilder is mutable and unsynchronized, making it the fastest choice for repeated string concatenation in single-threaded code. StringBuffer is also mutable but synchronized, making it thread-safe at the cost of synchronization overhead."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between an abstract class and an interface in Java?",
+    "expected_concepts": [
+      {"name": "Multiple implementation vs single inheritance", "synonyms": ["multiple interfaces", "single class", "extends", "implements"]},
+      {"name": "Fields and constructors", "synonyms": ["constructor", "instance fields", "constants", "static final"]},
+      {"name": "Method types", "synonyms": ["abstract method", "default method", "static method", "concrete"]},
+      {"name": "Design intent", "synonyms": ["is-a", "capability", "contract", "shared state"]}
+    ],
+    "reference_outline": "A class can extend only one abstract class but can implement multiple interfaces. Abstract classes can hold constructors and mutable instance state, while interface fields are implicitly public static final constants (though modern Java interfaces allow default and static methods). Use an abstract class to share state and base behaviour in an 'is-a' hierarchy, and an interface to define a capability contract."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "Explain checked versus unchecked exceptions in Java with examples.",
+    "expected_concepts": [
+      {"name": "Checked exceptions", "synonyms": ["checked", "compile-time", "throws", "try-catch", "ioexception", "sqlexception"]},
+      {"name": "Unchecked exceptions", "synonyms": ["unchecked", "runtimeexception", "nullpointerexception", "illegalargumentexception"]},
+      {"name": "Error vs Exception", "synonyms": ["error", "outofmemoryerror", "recoverable"]},
+      {"name": "When to use", "synonyms": ["caller can recover", "programming bug"]}
+    ],
+    "reference_outline": "Checked exceptions (subclasses of Exception excluding RuntimeException, such as IOException) are verified at compile time and must be caught or declared with throws. Unchecked exceptions inherit from RuntimeException (like NullPointerException or IllegalArgumentException) and typically indicate programming errors or invalid inputs rather than recoverable external conditions."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Beginner",
+    "question_text": "What is the difference between ArrayList and LinkedList in Java?",
+    "expected_concepts": [
+      {"name": "Underlying structure", "synonyms": ["dynamic array", "resizable array", "doubly linked list", "nodes"]},
+      {"name": "Random access time", "synonyms": ["o(1)", "random access", "get(", "o(n) traversal"]},
+      {"name": "Insert/delete performance", "synonyms": ["shift", "middle", "head", "pointer"]},
+      {"name": "Memory overhead", "synonyms": ["memory", "node pointers", "cache locality"]}
+    ],
+    "reference_outline": "ArrayList is backed by a resizable array, offering O(1) random access by index and good CPU cache locality, while inserting or removing in the middle requires shifting elements. LinkedList is a doubly linked list where random access is O(n) and each node stores extra next/prev pointers, though O(1) insertions or removals at the ends or via an active iterator are possible."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain the contract between equals() and hashCode() in Java and why it matters for HashMap.",
+    "expected_concepts": [
+      {"name": "Consistency contract", "synonyms": ["equal objects", "same hashcode", "must return"]},
+      {"name": "Unequal objects collision allowed", "synonyms": ["collision", "different objects", "same hash"]},
+      {"name": "HashMap bucket lookup", "synonyms": ["bucket", "hashmap", "hashset", "lookup fails", "lost key"]},
+      {"name": "Mutable keys warning", "synonyms": ["immutable", "mutate key", "Objects.hash"]}
+    ],
+    "reference_outline": "In Java, if a.equals(b) is true, a.hashCode() must equal b.hashCode() (though unequal objects may collide on the same hash). HashMap uses hashCode() to locate a bucket and equals() to match the exact key inside that bucket. Overriding equals() without hashCode() breaks HashMap and HashSet lookups because identical logical keys land in different buckets."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "How does HashMap work internally in Java 8 and later?",
+    "expected_concepts": [
+      {"name": "Array of buckets", "synonyms": ["bucket", "array", "node", "index"]},
+      {"name": "Hash and collision handling", "synonyms": ["hash", "linked list", "collision"]},
+      {"name": "Treeification", "synonyms": ["red-black tree", "balanced tree", "treeify", "threshold 8", "o(log n)"]},
+      {"name": "Load factor and resizing", "synonyms": ["load factor", "0.75", "resize", "rehash", "capacity"]}
+    ],
+    "reference_outline": "HashMap stores entries in an array of buckets indexed by a scrambled hash of the key. Collisions in the same bucket form a linked list, and in Java 8+, if a bucket exceeds a threshold (8 nodes and sufficient table capacity), it converts into a red-black tree to guarantee O(log n) worst-case lookup instead of O(n). When entries exceed capacity times load factor (default 0.75), the table doubles and rehashes."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "Explain the SOLID principles of object-oriented design briefly.",
+    "expected_concepts": [
+      {"name": "Single Responsibility & Open/Closed", "synonyms": ["single responsibility", "srp", "open/closed", "ocp", "extension"]},
+      {"name": "Liskov Substitution", "synonyms": ["liskov", "lsp", "subtype", "substitutable"]},
+      {"name": "Interface Segregation", "synonyms": ["interface segregation", "isp", "small interfaces"]},
+      {"name": "Dependency Inversion", "synonyms": ["dependency inversion", "dip", "abstractions", "dependency injection"]}
+    ],
+    "reference_outline": "SOLID stands for five OOD guidelines: Single Responsibility (a class has one reason to change), Open/Closed (open for extension, closed for modification), Liskov Substitution (subtypes behave compatibly with base types), Interface Segregation (prefer focused interfaces over bloated ones), and Dependency Inversion (depend on abstractions rather than concrete classes)."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "What are Java Streams and Optional, and how do they improve code quality?",
+    "expected_concepts": [
+      {"name": "Streams pipeline", "synonyms": ["stream", "filter", "map", "collect", "declarative"]},
+      {"name": "Lazy intermediate operations", "synonyms": ["lazy", "intermediate", "terminal operation"]},
+      {"name": "Optional null safety", "synonyms": ["optional", "nullpointerexception", "orelse", "ispresent", "absent"]},
+      {"name": "Misuse warning", "synonyms": ["not for fields", "avoid .get()", "readability"]}
+    ],
+    "reference_outline": "Java Streams provide a declarative, lazy pipeline (intermediate operations like filter/map followed by terminal operations like collect/reduce) for transforming collections cleanly. Optional explicitly models a potentially absent return value instead of returning null, encouraging callers to handle missing values with orElse or map rather than risking NullPointerException."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Intermediate",
+    "question_text": "How does Dependency Injection work in Spring / Spring Boot, and why is constructor injection preferred?",
+    "expected_concepts": [
+      {"name": "Inversion of Control", "synonyms": ["ioc", "spring container", "bean", "manage lifecycle"]},
+      {"name": "Injection types", "synonyms": ["constructor injection", "field injection", "setter", "@autowired"]},
+      {"name": "Benefits of constructor injection", "synonyms": ["immutable", "final", "testable", "unit test", "circular dependency"]},
+      {"name": "Loose coupling", "synonyms": ["decoupled", "mock", "interface"]}
+    ],
+    "reference_outline": "In Spring, the IoC container creates and wires application beans automatically so components depend on abstractions rather than instantiating dependencies themselves. Constructor injection is preferred over field injection because dependencies can be marked final, required arguments are enforced at creation time, circular dependencies fail fast, and classes are easy to unit test without Spring."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Explain JVM memory areas (Heap, Stack, Metaspace) and how garbage collection works.",
+    "expected_concepts": [
+      {"name": "Heap", "synonyms": ["heap", "objects", "young generation", "old generation", "eden"]},
+      {"name": "Stack", "synonyms": ["stack", "thread", "local variables", "stack frame", "stackoverflowerror"]},
+      {"name": "Metaspace", "synonyms": ["metaspace", "class metadata", "native memory"]},
+      {"name": "GC algorithms / phases", "synonyms": ["g1", "zgc", "mark", "sweep", "stop-the-world", "gc roots"]}
+    ],
+    "reference_outline": "Each thread has its own JVM stack storing method frames, primitive locals, and object references. Objects themselves live on the shared Heap (typically divided into young and old generations), while class metadata resides in native-memory Metaspace. Garbage collectors like G1 or ZGC trace reachable objects from GC roots, reclaim unreachable memory, and minimize stop-the-world pauses."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Compare synchronized, volatile, ReentrantLock, and ConcurrentHashMap in Java concurrency.",
+    "expected_concepts": [
+      {"name": "volatile", "synonyms": ["volatile", "visibility", "not atomic", "happens-before"]},
+      {"name": "synchronized", "synonyms": ["synchronized", "intrinsic lock", "monitor", "mutual exclusion", "atomicity"]},
+      {"name": "ReentrantLock", "synonyms": ["reentrantlock", "trylock", "timeout", "fairness", "interruptible"]},
+      {"name": "ConcurrentHashMap", "synonyms": ["concurrenthashmap", "fine-grained", "cas", "bucket lock", "scalability"]}
+    ],
+    "reference_outline": "volatile guarantees cross-thread visibility and ordering of writes but does not make compound actions like count++ atomic. synchronized provides both mutual exclusion and visibility automatically. ReentrantLock adds advanced features like tryLock with timeouts, interruptible acquisition, and fairness. ConcurrentHashMap achieves high throughput by using CAS and per-bucket locking instead of locking the entire map."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "What is a Java deadlock, how do you diagnose it in production, and how do you prevent it?",
+    "expected_concepts": [
+      {"name": "Deadlock conditions", "synonyms": ["circular wait", "mutual exclusion", "hold and wait", "two locks"]},
+      {"name": "Diagnosis tools", "synonyms": ["thread dump", "jstack", "visualvm", "jcmd"]},
+      {"name": "Lock ordering", "synonyms": ["consistent order", "lock ordering", "hierarchy"]},
+      {"name": "Timeouts / lock-free", "synonyms": ["trylock", "timeout", "concurrent collections", "minimize lock scope"]}
+    ],
+    "reference_outline": "A deadlock occurs when two or more threads hold locks the others are waiting for in a cycle, stalling forever. In production, capture thread dumps using jstack or jcmd to spot threads stuck in BLOCKED state with circular lock ownership. Prevent deadlocks by enforcing a global lock acquisition order, keeping lock scopes short, using tryLock with timeouts, or preferring higher-level concurrent utilities."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "Explain the N+1 query problem in JPA/Hibernate and how to solve it.",
+    "expected_concepts": [
+      {"name": "Problem description", "synonyms": ["n+1", "one query", "lazy loading", "loop", "extra queries"]},
+      {"name": "JOIN FETCH / EntityGraph", "synonyms": ["join fetch", "entitygraph", "@entitygraph", "eager"]},
+      {"name": "Batch fetching / DTO projection", "synonyms": ["batchsize", "dto", "projection", "subselect"]},
+      {"name": "Caution with FetchType.EAGER", "synonyms": ["avoid global eager", "pagination", "cartesian"]}
+    ],
+    "reference_outline": "The N+1 problem happens when 1 query fetches N parent entities and accessing a lazily loaded child collection triggers N additional SQL queries. Avoid setting FetchType.EAGER globally; instead use JPQL JOIN FETCH or @EntityGraph for queries that need the children, @BatchSize to load associations in batches, or DTO projections when reading flat reports."
+  },
+  {
+    "role": "Java Developer",
+    "category": "Technical",
+    "difficulty": "Advanced",
+    "question_text": "How do ExecutorService thread pools work in Java, and what risks come from unbounded queues or pools?",
+    "expected_concepts": [
+      {"name": "Thread pool reuse", "synonyms": ["reuse threads", "executorservice", "threadpoolexecutor", "overhead"]},
+      {"name": "Core/max/queue parameters", "synonyms": ["corepoolsize", "maxpoolsize", "workqueue", "rejection"]},
+      {"name": "OOM risk", "synonyms": ["unbounded queue", "newfixedthreadpool", "newcachedthreadpool", "outofmemoryerror"]},
+      {"name": "Graceful shutdown", "synonyms": ["shutdown()", "awaittermination", "bounded queue"]}
+    ],
+    "reference_outline": "ExecutorService decouples task submission from thread creation by reusing a managed pool of worker threads. Default Executors factories like newFixedThreadPool use an unbounded LinkedBlockingQueue (risking OutOfMemoryError under load), while newCachedThreadPool can spawn unbounded threads. Configuring ThreadPoolExecutor explicitly with bounded queues, sensible rejection policies, and graceful shutdown protects stability."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "question_text": "Tell me about yourself and what motivates you to pursue this role.",
+    "expected_concepts": [
+      {"name": "Present background", "synonyms": ["currently", "studying", "degree", "experience", "background"]},
+      {"name": "Relevant skills or projects", "synonyms": ["project", "built", "skills", "internship", "coursework"]},
+      {"name": "Motivation for role", "synonyms": ["interested", "passionate", "role", "team", "learn", "contribute"]},
+      {"name": "Concise structure", "synonyms": ["present", "past", "future", "goal"]}
+    ],
+    "reference_outline": "A strong answer follows a concise Present-Past-Future structure: summarize your current academic or technical focus, highlight one or two concrete projects or skills relevant to the target role, and explain why this specific role and team excite you for your next step."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "question_text": "Describe a project you are proud of. What was your contribution and what did you learn?",
+    "expected_concepts": [
+      {"name": "Context and goal", "synonyms": ["goal", "problem", "project", "built", "purpose"]},
+      {"name": "Personal ownership", "synonyms": ["i designed", "i implemented", "my role", "responsible for", "built"]},
+      {"name": "Challenge overcome", "synonyms": ["challenge", "bug", "issue", "solved", "tested"]},
+      {"name": "Outcome and takeaway", "synonyms": ["result", "learned", "improved", "outcome"]}
+    ],
+    "reference_outline": "Frame the project using STAR: briefly describe the problem the project solved, clearly state your individual technical contribution, explain one obstacle you overcame, and share the measurable outcome and key lesson you took away."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "question_text": "How do you prioritize tasks when you have multiple deadlines approaching at the same time?",
+    "expected_concepts": [
+      {"name": "Prioritization criteria", "synonyms": ["urgency", "impact", "deadline", "dependencies", "priority"]},
+      {"name": "Planning and breakdown", "synonyms": ["break down", "checklist", "schedule", "timebox", "milestones"]},
+      {"name": "Proactive communication", "synonyms": ["communicate", "update", "stakeholder", "manager", "teammate", "early"]},
+      {"name": "Concrete example", "synonyms": ["for example", "situation", "once", "exam", "sprint"]}
+    ],
+    "reference_outline": "Explain a systematic approach: list all tasks, rank them by deadline, impact, and dependencies, and break large items into smaller milestones. Mention communicating early if trade-offs or delays arise, and back it up with a real example from coursework, an internship, or a project."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "question_text": "Tell me about a time you learned a new skill or technology quickly.",
+    "expected_concepts": [
+      {"name": "Reason for learning", "synonyms": ["needed", "project", "deadline", "new tool", "unfamiliar"]},
+      {"name": "Learning strategy", "synonyms": ["documentation", "practice", "prototype", "tutorial", "feedback"]},
+      {"name": "Application", "synonyms": ["applied", "built", "delivered", "implemented"]},
+      {"name": "Result", "synonyms": ["result", "succeeded", "completed", "learned"]}
+    ],
+    "reference_outline": "Describe a specific situation where you had to pick up an unfamiliar tool quickly, explain your structured learning steps (reading official docs, building a small test prototype, iterating from errors), and show how you applied it to deliver a working result."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Beginner",
+    "question_text": "What is one area you are currently working to improve, and what steps are you taking?",
+    "expected_concepts": [
+      {"name": "Genuine growth area", "synonyms": ["improve", "weakness", "working on", "challenge"]},
+      {"name": "Self-awareness", "synonyms": ["noticed", "feedback", "realized", "used to"]},
+      {"name": "Concrete action plan", "synonyms": ["practicing", "habit", "checklist", "steps", "method"]},
+      {"name": "Observed progress", "synonyms": ["progress", "better", "result", "helped"]}
+    ],
+    "reference_outline": "Pick an authentic, non-fatal skill area (such as estimating task time or public speaking), show self-awareness of how it affected your work, describe concrete habits you adopted to address it, and mention measurable progress you have seen."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "question_text": "Describe a disagreement you had with a teammate on a project and how you resolved it.",
+    "expected_concepts": [
+      {"name": "Situation and differing views", "synonyms": ["disagreement", "different approach", "teammate", "conflict"]},
+      {"name": "Active listening", "synonyms": ["listened", "perspective", "understood", "empathy", "asked"]},
+      {"name": "Objective criteria", "synonyms": ["data", "prototype", "trade-offs", "pros and cons", "requirements"]},
+      {"name": "Constructive outcome", "synonyms": ["agreed", "compromise", "resolved", "relationship", "result"]}
+    ],
+    "reference_outline": "Using STAR, explain the technical or workflow disagreement respectfully without blaming the teammate. Highlight how you listened to their reasoning, compared options objectively against project goals or a quick test, reached a shared decision, and maintained a positive working relationship."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "question_text": "Tell me about a mistake or bug you caused and how you handled it.",
+    "expected_concepts": [
+      {"name": "Ownership without blame", "synonyms": ["my mistake", "ownership", "responsible", "admitted"]},
+      {"name": "Immediate remediation", "synonyms": ["fixed", "rolled back", "communicated", "notified"]},
+      {"name": "Root cause analysis", "synonyms": ["root cause", "why it happened", "investigated"]},
+      {"name": "Preventive action", "synonyms": ["test", "checklist", "prevent", "process", "never again"]}
+    ],
+    "reference_outline": "Take full ownership of a real mistake without making excuses. Explain how you quickly communicated the issue and fixed the immediate impact, then analyzed the root cause and added safeguards—such as unit tests, code checks, or better validation—so the mistake would not repeat."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "question_text": "Describe a time you received critical feedback. How did you react and what changed afterward?",
+    "expected_concepts": [
+      {"name": "Feedback context", "synonyms": ["feedback", "review", "mentor", "professor", "manager"]},
+      {"name": "Open, non-defensive mindset", "synonyms": ["listened", "open", "clarifying questions", "appreciated"]},
+      {"name": "Concrete changes", "synonyms": ["changed", "updated", "applied", "improved"]},
+      {"name": "Positive result", "synonyms": ["outcome", "better", "follow-up", "result"]}
+    ],
+    "reference_outline": "Share a specific piece of constructive criticism you received, explain how you stayed calm and asked clarifying questions to understand the expectation, describe the concrete adjustments you made to your work, and note the improved result."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "question_text": "Tell me about a time you had to work with unclear or changing requirements.",
+    "expected_concepts": [
+      {"name": "Ambiguity situation", "synonyms": ["unclear", "ambiguous", "changed", "shifting requirements"]},
+      {"name": "Clarifying questions", "synonyms": ["asked", "clarified", "assumptions", "stakeholder", "confirmed"]},
+      {"name": "Iterative delivery", "synonyms": ["prototype", "mvp", "incremental", "modular", "feedback"]},
+      {"name": "Outcome", "synonyms": ["delivered", "on time", "aligned", "result"]}
+    ],
+    "reference_outline": "Describe a situation where requirements were vague or evolved mid-project. Explain how you documented assumptions, asked targeted clarifying questions, built an incremental prototype for early feedback, and kept the work modular so changes were easy to absorb."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Intermediate",
+    "question_text": "Give an example of when you stepped up to take ownership beyond your assigned duties.",
+    "expected_concepts": [
+      {"name": "Gap spotted", "synonyms": ["noticed", "gap", "bottleneck", "missing", "risk"]},
+      {"name": "Proactive initiative", "synonyms": ["volunteered", "took initiative", "stepped up", "proposed"]},
+      {"name": "Collaboration", "synonyms": ["team", "shared", "coordinated", "documented"]},
+      {"name": "Measurable impact", "synonyms": ["saved time", "improved", "prevented", "result"]}
+    ],
+    "reference_outline": "Outline a gap or risk you noticed outside your direct task list, explain the proactive steps you took while keeping teammates informed, and quantify or clearly describe the positive impact on the team or deliverable."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Advanced",
+    "question_text": "Describe a time you had to make a difficult technical or project trade-off under a tight deadline.",
+    "expected_concepts": [
+      {"name": "Constraints and options", "synonyms": ["deadline", "trade-off", "options", "scope", "quality"]},
+      {"name": "Decision rationale", "synonyms": ["risk", "impact", "prioritized", "reason", "criteria"]},
+      {"name": "Stakeholder alignment", "synonyms": ["communicated", "agreed", "documented", "follow-up"]},
+      {"name": "Post-delivery follow-through", "synonyms": ["tech debt", "revisited", "outcome", "result"]}
+    ],
+    "reference_outline": "Explain the competing constraints (such as scope, performance, and schedule), compare the alternatives you weighed, describe how you aligned stakeholders on the pragmatic choice, and explain how you tracked and addressed any deferred technical debt afterward."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Advanced",
+    "question_text": "Tell me about a time you influenced a team or stakeholder decision without having formal authority.",
+    "expected_concepts": [
+      {"name": "Context and goal", "synonyms": ["convince", "propose", "different direction", "stakeholder"]},
+      {"name": "Evidence and empathy", "synonyms": ["evidence", "data", "prototype", "concerns", "listened"]},
+      {"name": "Alignment", "synonyms": ["consensus", "adopted", "buy-in", "compromise"]},
+      {"name": "Result", "synonyms": ["result", "impact", "outcome", "improved"]}
+    ],
+    "reference_outline": "Show how you built influence through preparation rather than authority: understand stakeholders' concerns, gather data or build a small proof of concept demonstrating benefits and risks, address objections openly, and share the outcome after the team adopted the proposal."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Advanced",
+    "question_text": "Describe a time you mentored someone or helped raise the engineering/quality standard of a team.",
+    "expected_concepts": [
+      {"name": "Need identified", "synonyms": ["newcomer", "struggling", "quality", "inconsistent", "onboarding"]},
+      {"name": "Coaching approach", "synonyms": ["paired", "guided", "checklist", "documentation", "feedback"]},
+      {"name": "Empowerment", "synonyms": ["independent", "confidence", "asked questions", "adopted"]},
+      {"name": "Team impact", "synonyms": ["faster", "fewer bugs", "result", "outcome"]}
+    ],
+    "reference_outline": "Share how you noticed an onboarding or quality gap, how you coached a peer or introduced lightweight practices (like code review checklists or starter docs) without micromanaging, and how that improved team confidence or output."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Advanced",
+    "question_text": "Tell me about a failure or missed goal on an important project and how it shaped how you work today.",
+    "expected_concepts": [
+      {"name": "Candid reflection", "synonyms": ["failed", "missed", "fell short", "honest"]},
+      {"name": "What went wrong", "synonyms": ["assumed", "scope creep", "underestimated", "communication"]},
+      {"name": "Lessons internalized", "synonyms": ["learned", "now i", "changed how i"]},
+      {"name": "Later application", "synonyms": ["next project", "applied", "prevented", "result"]}
+    ],
+    "reference_outline": "Choose a meaningful setback, state candidly what went wrong and your part in it, describe the specific process change you adopted afterward, and share a later situation where that lesson led to a better outcome."
+  },
+  {
+    "role": "HR / Behavioural",
+    "category": "Behavioural",
+    "difficulty": "Advanced",
+    "question_text": "How do you balance moving fast to deliver features with maintaining code quality, security, and maintainability?",
+    "expected_concepts": [
+      {"name": "Context-dependent balance", "synonyms": ["prototype", "production", "risk", "criticality"]},
+      {"name": "High-leverage safeguards", "synonyms": ["automated tests", "linting", "code review", "validation", "security"]},
+      {"name": "Managing technical debt", "synonyms": ["technical debt", "track", "refactor", "incremental"]},
+      {"name": "Concrete example", "synonyms": ["for example", "project", "feature", "result"]}
+    ],
+    "reference_outline": "Explain that speed and quality reinforce each other over time: never compromise on security, data integrity, or core automated tests, while keeping scope lean for non-critical polish. Illustrate with a real example how modular code, quick tests, and explicitly tracked follow-up refactors enabled fast yet reliable delivery."
+  }
+]

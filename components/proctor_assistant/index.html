@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #F8FAFC;
+  }
+  .studio-panel {
+    background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.24), transparent 55%),
+                radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 50%),
+                linear-gradient(145deg, rgba(14, 18, 48, 0.96), rgba(22, 24, 64, 0.94));
+    border: 1px solid rgba(139, 92, 246, 0.42);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 16px 36px -14px rgba(124, 58, 237, 0.55);
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ai-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 250px;
+  }
+  .ai-orb {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #38BDF8, #7C3AED 62%, #1E1B4B);
+    box-shadow: 0 0 22px rgba(124, 58, 237, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .ai-orb.speaking {
+    animation: pulseOrb 0.95s infinite ease-in-out;
+  }
+  @keyframes pulseOrb {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(124, 58, 237, 0.78); }
+    50% { transform: scale(1.09); box-shadow: 0 0 32px rgba(56, 189, 248, 0.98); }
+  }
+  .ai-title { font-size: 14.5px; font-weight: 700; color: #F8FAFC; }
+  .ai-sub { font-size: 12.2px; color: #CBD5E1; margin-top: 3px; line-height: 1.45; }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    color: #FFFFFF;
+    border: 1px solid rgba(196, 181, 253, 0.45);
+    box-shadow: 0 6px 18px -4px rgba(124, 58, 237, 0.72);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.65; cursor: default; }
+  .btn-secondary {
+    background: rgba(24, 30, 68, 0.85);
+    color: #E2E8F0;
+    border: 1px solid rgba(139, 92, 246, 0.36);
+  }
+  .btn-secondary:hover { border-color: #A78BFA; color: #FFFFFF; background: rgba(42, 49, 102, 0.92); }
+  .btn-success {
+    background: linear-gradient(135deg, #16A34A, #10B981);
+    color: #FFFFFF;
+  }
+
+  .proctor-grid {
+    display: grid;
+    grid-template-columns: 160px 160px 1fr;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .proctor-grid { grid-template-columns: 1fr 1fr; }
+    .proctor-meta { grid-column: 1 / -1; }
+  }
+  .feed-box {
+    position: relative;
+    background: #020617;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 102px;
+  }
+  .feed-label {
+    position: absolute;
+    bottom: 5px;
+    left: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(2, 6, 23, 0.78);
+    color: #E2E8F0;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.75);
+    color: #CBD5E1;
+  }
+  .pill.ok {
+    color: #86EFAC;
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(22, 163, 74, 0.20);
+  }
+  .pill.bad {
+    color: #FCA5A5;
+    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(220, 38, 38, 0.22);
+  }
+  .meter-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #94A3B8;
+  }
+  .meter-bar {
+    flex: 1;
+    height: 7px;
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22C55E, #38BDF8);
+    transition: width 0.08s linear;
+  }
+  .msg-line {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #FCD34D;
+    line-height: 1.4;
+  }
+  .transcript-box {
+    margin-top: 10px;
+    font-size: 12.2px;
+    background: rgba(2, 6, 23, 0.72);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: #E2E8F0;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="studio-panel">
+  <div class="top-row">
+    <div class="ai-badge-wrap">
+      <div id="aiOrb" class="ai-orb">AI</div>
+      <div>
+        <div class="ai-title">AI Interviewer &amp; Live Integrity Studio</div>
+        <div id="aiStatusText" class="ai-sub">Ready to speak questions, transcribe your voice, and monitor integrity.</div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button id="btnSpeak" class="btn-secondary" type="button">🔊 Speak Question</button>
+      <button id="btnDictate" class="btn-secondary" type="button">🎙️ Live Mic Dictation</button>
+      <button id="btnSendTranscript" class="btn-success" type="button" style="display:none;">➕ Insert Spoken Text</button>
+      <button id="btnStartProctor" class="btn-primary" type="button">🎥 Enable Cam, Mic &amp; Screen Share</button>
+      <button id="btnProceed" class="btn-success" type="button" style="display:none;">🚀 Proceed to Interview</button>
+    </div>
+  </div>
+
+  <div id="proctorSection" class="proctor-grid">
+    <div class="feed-box">
+      <video id="camPreview" autoplay muted playsinline></video>
+      <span class="feed-label">Camera Feed</span>
+    </div>
+    <div class="feed-box">
+      <video id="screenPreview" autoplay muted playsinline></video>
+      <span class="feed-label">Screen Share</span>
+    </div>
+    <div class="proctor-meta">
+      <div class="status-pills">
+        <span id="pillCam" class="pill bad">Camera: OFF</span>
+        <span id="pillMic" class="pill bad">Mic: OFF</span>
+        <span id="pillScreen" class="pill bad">Screen Share: OFF</span>
+        <span id="pillFocus" class="pill">Window: Waiting</span>
+      </div>
+      <div class="meter-wrap">
+        <span>Mic Level</span>
+        <div class="meter-bar"><div id="micFill" class="meter-fill"></div></div>
+      </div>
+      <div id="proctorMsg" class="msg-line">
+        Click "Enable Cam, Mic &amp; Screen Share" and keep your browser full-width. Turning off any device or splitting screen stops the interview.
+      </div>
+    </div>
+  </div>
+  <div id="transcriptBox" class="transcript-box"></div>
+</div>
+
+<script>
+(function () {
+  let args = {};
+  let camStream = null;
+  let screenStream = null;
+  let audioCtx = null;
+  let analyser = null;
+  let monitorTimer = null;
+  let meterTimer = null;
+  let proctorArmed = false;
+  let violated = false;
+  let listenersAttached = false;
+  let lastSpokenKey = "";
+  let nonce = 0;
+  let recognition = null;
+  let dictating = false;
+  let liveTranscript = "";
+  let graceUntil = 0;
+  let mutedStreak = 0;
+
+  function getHostWindow() {
+    try {
+      if (window.top && window.top.navigator) return window.top;
+    } catch (e) {}
+    try {
+      if (window.parent && window.parent.navigator) return window.parent;
+    } catch (e) {}
+    return window;
+  }
+
+  const hostWin = getHostWindow();
+  const orb = document.getElementById("aiOrb");
+  const aiStatusText = document.getElementById("aiStatusText");
+  const btnSpeak = document.getElementById("btnSpeak");
+  const btnDictate = document.getElementById("btnDictate");
+  const btnSendTranscript = document.getElementById("btnSendTranscript");
+  const btnStartProctor = document.getElementById("btnStartProctor");
+  const btnProceed = document.getElementById("btnProceed");
+  const proctorSection = document.getElementById("proctorSection");
+  const camPreview = document.getElementById("camPreview");
+  const screenPreview = document.getElementById("screenPreview");
+  const pillCam = document.getElementById("pillCam");
+  const pillMic = document.getElementById("pillMic");
+  const pillScreen = document.getElementById("pillScreen");
+  const pillFocus = document.getElementById("pillFocus");
+  const micFill = document.getElementById("micFill");
+  const proctorMsg = document.getElementById("proctorMsg");
+  const transcriptBox = document.getElementById("transcriptBox");
+
+  function postToStreamlit(type, extra) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, extra || {}), "*");
+  }
+
+  function setFrameHeight() {
+    postToStreamlit("streamlit:setFrameHeight", { height: document.documentElement.scrollHeight + 10 });
+  }
+
+  function sendValue(payload) {
+    nonce += 1;
+    postToStreamlit("streamlit:setComponentValue", {
+      value: Object.assign({ nonce: nonce, session_id: args.session_id || 0 }, payload),
+      dataType: "json"
+    });
+  }
+
+  function speakText(text) {
+    const synth = hostWin.speechSynthesis || window.speechSynthesis;
+    const Utterance = hostWin.SpeechSynthesisUtterance || window.SpeechSynthesisUtterance;
+    if (!synth || !Utterance || !text) return;
+    try {
+      synth.cancel();
+      const utter = new Utterance(text);
+      utter.rate = 1.0;
+      utter.onstart = function () { orb.classList.add("speaking"); };
+      utter.onend = function () { orb.classList.remove("speaking"); };
+      utter.onerror = function () { orb.classList.remove("speaking"); };
+      synth.speak(utter);
+    } catch (e) {}
+  }
+
+  function stopAllMedia() {
+    if (monitorTimer) { clearInterval(monitorTimer); monitorTimer = null; }
+    if (meterTimer) { clearInterval(meterTimer); meterTimer = null; }
+    if (camStream) {
+      camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      camStream = null;
+    }
+    if (screenStream) {
+      screenStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      screenStream = null;
+    }
+    if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+    camPreview.srcObject = null;
+    screenPreview.srcObject = null;
+    micFill.style.width = "0%";
+  }
+
+  function setPill(el, ok, okText, badText) {
+    el.textContent = ok ? okText : badText;
+    el.className = ok ? "pill ok" : "pill bad";
+  }
+
+  function triggerViolation(eventType, reason) {
+    if (violated || !proctorArmed || !args.session_active) return;
+    violated = true;
+    proctorArmed = false;
+    proctorMsg.textContent = "INTERVIEW STOPPED: " + reason;
+    proctorMsg.style.color = "#FCA5A5";
+    pillFocus.textContent = "Status: STOPPED";
+    pillFocus.className = "pill bad";
+    stopAllMedia();
+    sendValue({
+      event: "violation",
+      event_type: eventType,
+      reason: reason
+    });
+  }
+
+  function isSplitOrSmallWindow() {
+    try {
+      const availW = hostWin.screen && hostWin.screen.availWidth ? hostWin.screen.availWidth : hostWin.innerWidth;
+      const availH = hostWin.screen && hostWin.screen.availHeight ? hostWin.screen.availHeight : hostWin.innerHeight;
+      if (hostWin.innerWidth < availW * 0.78 || hostWin.innerHeight < availH * 0.70) {
+        return true;
+      }
+      if (hostWin.document && hostWin.document.hidden) {
+        return true;
+      }
+    } catch (e) {
+      if (document.hidden) return true;
+    }
+    return false;
+  }
+
+  function checkIntegrity() {
+    if (!proctorArmed || violated || !args.session_active) return;
+    if (Date.now() < graceUntil) return;
+
+    const vTrack = camStream ? camStream.getVideoTracks()[0] : null;
+    const aTrack = camStream ? camStream.getAudioTracks()[0] : null;
+    const sTrack = screenStream ? screenStream.getVideoTracks()[0] : null;
+
+    const camLive = Boolean(vTrack && vTrack.readyState === "live" && vTrack.enabled);
+    const micLive = Boolean(aTrack && aTrack.readyState === "live" && aTrack.enabled);
+    const scrLive = Boolean(sTrack && sTrack.readyState === "live" && sTrack.enabled);
+
+    if (!camLive) {
+      setPill(pillCam, false, "Camera: ON", "Camera: OFF");
+      triggerViolation("CAMERA_OFF", "Camera was turned off or disconnected during the interview.");
+      return;
+    }
+    if (!micLive) {
+      setPill(pillMic, false, "Mic: ON", "Mic: OFF");
+      triggerViolation("MIC_OFF", "Microphone was turned off or disconnected during the interview.");
+      return;
+    }
+    if (aTrack.muted || vTrack.muted) {
+      mutedStreak += 1;
+      if (mutedStreak >= 8) {
+        triggerViolation(
+          aTrack.muted ? "MIC_OFF" : "CAMERA_OFF",
+          aTrack.muted ? "Microphone was muted during the interview." : "Camera feed was muted/blocked during the interview."
+        );
+        return;
+      }
+    } else {
+      mutedStreak = 0;
+    }
+    if (!scrLive) {
+      setPill(pillScreen, false, "Screen Share: ON", "Screen Share: OFF");
+      triggerViolation("SCREEN_SHARE_OFF", "Screen sharing was stopped during the interview.");
+      return;
+    }
+    if (document.hidden) {
+      triggerViolation("TAB_SWITCH", "Tab switch detected during the proctored interview.");
+      return;
+    }
+    if (isSplitOrSmallWindow()) {
+      triggerViolation("SPLIT_SCREEN", "Split-screen or resized window detected during the interview.");
+      return;
+    }
+
+    setPill(pillCam, true, "Camera: ON", "Camera: OFF");
+    setPill(pillMic, true, "Mic: ON", "Mic: OFF");
+    setPill(pillScreen, true, "Screen Share: ON", "Screen Share: OFF");
+    setPill(pillFocus, true, "Window: Full & Active", "Window: Violation");
+  }
+
+  function attachMicMeter(stream) {
+    try {
+      const AudioContextCls = hostWin.AudioContext || hostWin.webkitAudioContext || window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCls) return;
+      audioCtx = new AudioContextCls();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      src.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      meterTimer = setInterval(function () {
+        if (!analyser) return;
+        analyser.getByteFrequencyData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) sum += data[i];
+        const avg = sum / data.length;
+        micFill.style.width = Math.min(100, Math.round(avg * 2.4)) + "%";
+      }, 100);
+    } catch (e) {}
+  }
+
+  async function startProctoring() {
+    if (!hostWin.isSecureContext && !window.isSecureContext) {
+      proctorMsg.textContent = "Browser media APIs require http://localhost:8501 (not a LAN IP address). Please open http://localhost:8501.";
+      proctorMsg.style.color = "#FCA5A5";
+      setFrameHeight();
+      return;
+    }
+    const md = (hostWin.navigator && hostWin.navigator.mediaDevices) || navigator.mediaDevices;
+    if (!md || !md.getUserMedia || !md.getDisplayMedia) {
+      proctorMsg.textContent = "This browser does not support Camera, Mic, and Screen Share APIs.";
+      proctorMsg.style.color = "#FCA5A5";
+      setFrameHeight();
+      return;
+    }
+
+    try {
+      proctorMsg.textContent = "Step 1/2: Allow Camera & Microphone in your browser prompt...";
+      proctorMsg.style.color = "#93C5FD";
+      camStream = await md.getUserMedia({ video: true, audio: true });
+      camPreview.srcObject = camStream;
+      attachMicMeter(camStream);
+      setPill(pillCam, true, "Camera: ON", "Camera: OFF");
+      setPill(pillMic, true, "Mic: ON", "Mic: OFF");
+
+      proctorMsg.textContent = "Step 2/2: Select your Entire Screen / Window to share...";
+      screenStream = await md.getDisplayMedia({ video: true, audio: false });
+      screenPreview.srcObject = screenStream;
+      setPill(pillScreen, true, "Screen Share: ON", "Screen Share: OFF");
+
+      const vTrack = camStream.getVideoTracks()[0];
+      const aTrack = camStream.getAudioTracks()[0];
+      const sTrack = screenStream.getVideoTracks()[0];
+
+      if (vTrack) vTrack.onended = function () { triggerViolation("CAMERA_OFF", "Camera stream ended during the interview."); };
+      if (aTrack) aTrack.onended = function () { triggerViolation("MIC_OFF", "Microphone stream ended during the interview."); };
+      if (sTrack) sTrack.onended = function () { triggerViolation("SCREEN_SHARE_OFF", "Screen sharing was stopped during the interview."); };
+
+      try {
+        if (hostWin.document && hostWin.document.documentElement && hostWin.document.documentElement.requestFullscreen) {
+          hostWin.document.documentElement.requestFullscreen().catch(function () {});
+        }
+        if (!listenersAttached) {
+          listenersAttached = true;
+          hostWin.addEventListener("visibilitychange", function () {
+            if (proctorArmed && Date.now() >= graceUntil && hostWin.document.hidden) {
+              triggerViolation("TAB_SWITCH", "Switched away from the interview tab.");
+            }
+          });
+          hostWin.addEventListener("resize", function () {
+            if (proctorArmed && Date.now() >= graceUntil && isSplitOrSmallWindow()) {
+              triggerViolation("SPLIT_SCREEN", "Split-screen or resized window detected.");
+            }
+          });
+        }
+      } catch (e) {}
+
+      violated = false;
+      proctorArmed = true;
+      mutedStreak = 0;
+      graceUntil = Date.now() + 4000;
+
+      setPill(pillFocus, true, "Window: Full & Active", "Window: Violation");
+      proctorMsg.textContent = "All systems verified: Camera, Mic, and Screen Share are live! Proceeding to Question...";
+      proctorMsg.style.color = "#86EFAC";
+      btnStartProctor.textContent = "✅ Proctoring Active";
+      btnStartProctor.disabled = true;
+      btnProceed.style.display = "inline-block";
+
+      if (monitorTimer) clearInterval(monitorTimer);
+      monitorTimer = setInterval(checkIntegrity, 400);
+
+      sendValue({
+        event: "proctor_ready",
+        camera: true,
+        mic: true,
+        screen: true
+      });
+      setFrameHeight();
+    } catch (err) {
+      stopAllMedia();
+      setPill(pillCam, false, "Camera: ON", "Camera: OFF");
+      setPill(pillMic, false, "Mic: ON", "Mic: OFF");
+      setPill(pillScreen, false, "Screen Share: ON", "Screen Share: OFF");
+      const detail = err && (err.name || err.message) ? (err.name + ": " + err.message) : "Permission denied";
+      proctorMsg.textContent = "Could not start proctoring (" + detail + "). Allow Camera, Mic & Screen Share, or switch to Practice Mode below.";
+      proctorMsg.style.color = "#FCA5A5";
+      setFrameHeight();
+    }
+  }
+
+  btnStartProctor.addEventListener("click", startProctoring);
+
+  btnProceed.addEventListener("click", function () {
+    if (proctorArmed) {
+      btnProceed.textContent = "✅ Verified — Unlocking...";
+      sendValue({
+        event: "proctor_ready",
+        camera: true,
+        mic: true,
+        screen: true
+      });
+    }
+  });
+
+  btnSpeak.addEventListener("click", function () {
+    speakText(args.ai_prompt || args.question_text || "");
+  });
+
+  btnDictate.addEventListener("click", function () {
+    const SpeechRec = hostWin.SpeechRecognition || hostWin.webkitSpeechRecognition || window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      transcriptBox.style.display = "block";
+      transcriptBox.textContent = "Live browser speech dictation requires Chrome or Edge. You can type your answer below or upload a WAV clip.";
+      setFrameHeight();
+      return;
+    }
+    if (dictating && recognition) {
+      recognition.stop();
+      dictating = false;
+      btnDictate.textContent = "🎙️ Live Mic Dictation";
+      return;
+    }
+    recognition = new SpeechRec();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = "en-US";
+    liveTranscript = "";
+    transcriptBox.style.display = "block";
+    transcriptBox.textContent = "Listening... speak your answer clearly.";
+    btnSendTranscript.style.display = "inline-block";
+    dictating = true;
+    btnDictate.textContent = "⏹️ Stop Dictation";
+
+    recognition.onresult = function (event) {
+      let text = "";
+      for (let i = 0; i < event.results.length; i++) {
+        text += event.results[i][0].transcript + " ";
+      }
+      liveTranscript = text.trim();
+      transcriptBox.textContent = "Spoken Draft: " + (liveTranscript || "(listening...)");
+      setFrameHeight();
+    };
+    recognition.onerror = function (ev) {
+      dictating = false;
+      btnDictate.textContent = "🎙️ Live Mic Dictation";
+      transcriptBox.textContent = "Dictation stopped (" + (ev && ev.error ? ev.error : "mic unavailable") + ").";
+      setFrameHeight();
+    };
+    recognition.onend = function () {
+      dictating = false;
+      btnDictate.textContent = "🎙️ Live Mic Dictation";
+    };
+    recognition.start();
+  });
+
+  btnSendTranscript.addEventListener("click", function () {
+    if (liveTranscript) {
+      sendValue({ event: "transcript", text: liveTranscript });
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (proctorArmed && Date.now() >= graceUntil && document.hidden) {
+      triggerViolation("TAB_SWITCH", "Switched away from the interview tab.");
+    }
+  });
+
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "streamlit:render") return;
+    args = event.data.args || {};
+
+    const showProctor = Boolean(args.proctor_required);
+    proctorSection.style.display = showProctor ? "grid" : "none";
+    btnStartProctor.style.display = showProctor ? "inline-block" : "none";
+
+    if (!args.session_active && proctorArmed) {
+      proctorArmed = false;
+      stopAllMedia();
+    }
+
+    if (args.ai_prompt) {
+      aiStatusText.textContent = args.ai_prompt;
+      const key = String(args.session_id) + "_" + String(args.question_index);
+      if (args.session_active && key !== lastSpokenKey) {
+        lastSpokenKey = key;
+        if (!showProctor || proctorArmed) {
+          speakText(args.ai_prompt);
+        }
+      }
+    }
+    setFrameHeight();
+  });
+
+  postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+  setFrameHeight();
+})();
+</script>
+</body>
+</html>
