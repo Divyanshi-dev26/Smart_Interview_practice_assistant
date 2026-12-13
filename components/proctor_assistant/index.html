@@ -184,11 +184,34 @@
     margin-top: 10px;
     font-size: 12.2px;
     background: rgba(2, 6, 23, 0.72);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+    border: 1px solid rgba(34, 211, 238, 0.35);
     border-radius: 10px;
     padding: 8px 11px;
     color: #E2E8F0;
     display: none;
+  }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: rgba(6, 182, 212, 0.22);
+    border: 1px solid rgba(34, 211, 238, 0.55);
+    color: #A5F3FC;
+  }
+  .timer-pill.warn {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #FDE68A;
+  }
+  .timer-pill.danger {
+    background: rgba(220, 38, 38, 0.26);
+    border-color: rgba(248, 113, 113, 0.75);
+    color: #FCA5A5;
   }
 </style>
 </head>
@@ -203,8 +226,9 @@
       </div>
     </div>
     <div class="btn-group">
+      <span id="qTimerBadge" class="timer-pill" style="display:none;">⏱️ 03:00</span>
       <button id="btnSpeak" class="btn-secondary" type="button">🔊 Speak Question</button>
-      <button id="btnDictate" class="btn-secondary" type="button">🎙️ Live Mic Dictation</button>
+      <button id="btnDictate" class="btn-secondary" type="button">🎙️ Speak Answer (Live Mic)</button>
       <button id="btnSendTranscript" class="btn-success" type="button" style="display:none;">➕ Insert Spoken Text</button>
       <button id="btnStartProctor" class="btn-primary" type="button">🎥 Enable Cam, Mic &amp; Screen Share</button>
       <button id="btnProceed" class="btn-success" type="button" style="display:none;">🚀 Proceed to Interview</button>
@@ -258,6 +282,10 @@
   let liveTranscript = "";
   let graceUntil = 0;
   let mutedStreak = 0;
+  let timerInterval = null;
+  let remainingSeconds = 180;
+  let currentTimerKey = "";
+  let timeUpSentForKey = "";
 
   function getHostWindow() {
     try {
@@ -277,6 +305,7 @@
   const btnSendTranscript = document.getElementById("btnSendTranscript");
   const btnStartProctor = document.getElementById("btnStartProctor");
   const btnProceed = document.getElementById("btnProceed");
+  const qTimerBadge = document.getElementById("qTimerBadge");
   const proctorSection = document.getElementById("proctorSection");
   const camPreview = document.getElementById("camPreview");
   const screenPreview = document.getElementById("screenPreview");
@@ -567,7 +596,7 @@
     if (dictating && recognition) {
       recognition.stop();
       dictating = false;
-      btnDictate.textContent = "🎙️ Live Mic Dictation";
+      btnDictate.textContent = "🎙️ Speak Answer (Live Mic)";
       return;
     }
     recognition = new SpeechRec();
@@ -592,13 +621,13 @@
     };
     recognition.onerror = function (ev) {
       dictating = false;
-      btnDictate.textContent = "🎙️ Live Mic Dictation";
+      btnDictate.textContent = "🎙️ Speak Answer (Live Mic)";
       transcriptBox.textContent = "Dictation stopped (" + (ev && ev.error ? ev.error : "mic unavailable") + ").";
       setFrameHeight();
     };
     recognition.onend = function () {
       dictating = false;
-      btnDictate.textContent = "🎙️ Live Mic Dictation";
+      btnDictate.textContent = "🎙️ Speak Answer (Live Mic)";
       if (liveTranscript) {
         const textToInsert = liveTranscript;
         liveTranscript = "";
@@ -622,6 +651,63 @@
     }
   });
 
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return (m < 10 ? "0" + m : "" + m) + ":" + (r < 10 ? "0" + r : "" + r);
+  }
+
+  function renderTimerBadge() {
+    qTimerBadge.textContent = "⏱️ " + formatMMSS(remainingSeconds);
+    if (remainingSeconds <= 10) {
+      qTimerBadge.className = "timer-pill danger";
+    } else if (remainingSeconds <= 30) {
+      qTimerBadge.className = "timer-pill warn";
+    } else {
+      qTimerBadge.className = "timer-pill";
+    }
+  }
+
+  function startOrSyncQuestionTimer(qKey, unlocked, serverRemaining) {
+    if (!unlocked || !args.session_active) {
+      qTimerBadge.style.display = "none";
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      return;
+    }
+    qTimerBadge.style.display = "inline-flex";
+    if (qKey !== currentTimerKey) {
+      currentTimerKey = qKey;
+      remainingSeconds = typeof serverRemaining === "number" ? Math.max(1, Math.min(180, serverRemaining)) : 180;
+      renderTimerBadge();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function () {
+        if (!args.session_active) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          return;
+        }
+        remainingSeconds -= 1;
+        renderTimerBadge();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (timeUpSentForKey !== currentTimerKey) {
+            timeUpSentForKey = currentTimerKey;
+            if (dictating && recognition) {
+              try { recognition.stop(); } catch (e) {}
+            }
+            sendValue({
+              event: "time_up",
+              question_index: args.question_index || 0,
+              transcript: liveTranscript || ""
+            });
+          }
+        }
+      }, 1000);
+    }
+  }
+
   document.addEventListener("visibilitychange", function () {
     if (proctorArmed && Date.now() >= graceUntil && document.hidden) {
       triggerViolation("TAB_SWITCH", "Switched away from the interview tab.");
@@ -633,20 +719,24 @@
     args = event.data.args || {};
 
     const showProctor = Boolean(args.proctor_required);
+    const unlocked = !showProctor || Boolean(args.proctor_verified) || proctorArmed;
     proctorSection.style.display = showProctor ? "grid" : "none";
     btnStartProctor.style.display = showProctor ? "inline-block" : "none";
+    btnProceed.style.display = (showProctor && proctorArmed && !args.proctor_verified) ? "inline-block" : "none";
 
     if (!args.session_active && proctorArmed) {
       proctorArmed = false;
       stopAllMedia();
     }
 
+    const qKey = String(args.session_id) + "_" + String(args.question_index);
+    startOrSyncQuestionTimer(qKey, unlocked, args.seconds_remaining);
+
     if (args.ai_prompt) {
       aiStatusText.textContent = args.ai_prompt;
-      const key = String(args.session_id) + "_" + String(args.question_index);
-      if (args.session_active && key !== lastSpokenKey) {
-        lastSpokenKey = key;
-        if (!showProctor || proctorArmed) {
+      if (args.session_active && qKey !== lastSpokenKey) {
+        lastSpokenKey = qKey;
+        if (unlocked) {
           speakText(args.ai_prompt);
         }
       }

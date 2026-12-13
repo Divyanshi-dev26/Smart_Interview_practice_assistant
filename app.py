@@ -702,8 +702,33 @@ def _render_feedback_panel(evaluation: dict[str, Any], question: dict[str, Any])
         st.write(question["reference_outline"])
 
 
+def _advance_or_finish_interview(
+    db: DatabaseManager,
+    session_id: int,
+    idx: int,
+    total: int,
+) -> None:
+    """Advance automatically to the next question or finalize and open Session Report."""
+    if idx + 1 >= total:
+        engine = InterviewSessionEngine(db)
+        engine.finalize_session(session_id)
+        st.session_state.last_report_session_id = session_id
+        st.session_state.active_session_id = None
+        st.session_state.active_questions = []
+        st.session_state.current_q_index = 0
+        st.session_state.last_evaluation = None
+        st.session_state.proctor_verified = False
+        navigate_to("Session Report")
+        st.rerun()
+    else:
+        st.session_state.current_q_index += 1
+        st.session_state.question_started_at = time.time()
+        st.session_state.last_evaluation = None
+        st.rerun()
+
+
 def render_interview_room(db: DatabaseManager) -> None:
-    """Interview Room with live AI Interviewer, Camera/Mic/Screen Proctor, and Evaluation."""
+    """Interview Room with live AI Interviewer, Camera/Mic/Screen Proctor, 3-min timer, and auto-advance."""
     st.header("Interview Room")
 
     if st.session_state.terminated_reason:
@@ -738,6 +763,10 @@ def render_interview_room(db: DatabaseManager) -> None:
     if st.session_state.get("setup_status_note"):
         st.caption(st.session_state.setup_status_note)
 
+    banner_msg = st.session_state.pop("last_submitted_banner", None)
+    if banner_msg:
+        st.success(banner_msg)
+
     idx = st.session_state.current_q_index
     total = len(questions)
     question = questions[idx]
@@ -745,6 +774,9 @@ def render_interview_room(db: DatabaseManager) -> None:
     transcript_key = f"answer_draft_{session_id}_{idx}"
     if transcript_key not in st.session_state:
         st.session_state[transcript_key] = ""
+
+    elapsed_sec = int(max(0, time.time() - st.session_state.get("question_started_at", time.time())))
+    seconds_remaining = max(0, 180 - elapsed_sec)
 
     ai_intro = build_question_intro(idx + 1, total, question)
     intro_key = f"{session_id}_{idx}"
@@ -764,6 +796,8 @@ def render_interview_room(db: DatabaseManager) -> None:
         ai_prompt=ai_intro,
         proctor_required=proctor_required,
         session_active=True,
+        proctor_verified=bool(st.session_state.proctor_verified),
+        seconds_remaining=seconds_remaining,
         key=f"proctor_{session_id}",
     )
 
@@ -775,6 +809,7 @@ def render_interview_room(db: DatabaseManager) -> None:
             engine = InterviewSessionEngine(db)
             if evt_kind == "proctor_ready":
                 st.session_state.proctor_verified = True
+                st.session_state.question_started_at = time.time()
                 engine.log_proctor_ready(session_id)
                 st.rerun()
             elif evt_kind == "violation":
@@ -795,6 +830,38 @@ def render_interview_room(db: DatabaseManager) -> None:
                     existing = st.session_state[transcript_key].strip()
                     st.session_state[transcript_key] = f"{existing} {spoken}".strip() if existing else spoken
                     st.rerun()
+            elif evt_kind == "time_up" and int(proctor_event.get("question_index", 0)) == idx + 1:
+                extra_spoken = str(proctor_event.get("transcript", "")).strip()
+                existing_draft = st.session_state[transcript_key].strip()
+                final_answer = f"{existing_draft} {extra_spoken}".strip() if extra_spoken else existing_draft
+                if final_answer:
+                    try:
+                        evaluation = engine.submit_answer(
+                            session_id=session_id,
+                            question=question,
+                            answer_text=final_answer,
+                            input_mode=st.session_state.get("input_mode_choice", "text"),
+                            allow_external_ai=st.session_state.allow_external_ai,
+                        )
+                        st.session_state.last_submitted_banner = (
+                            f"⏱️ 3:00 Time's Up on Question {idx + 1}! Your answer was auto-submitted "
+                            f"(Score: {evaluation['total_score']:.1f}/100)."
+                        )
+                    except ValueError:
+                        st.session_state.last_submitted_banner = (
+                            f"⏱️ 3:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
+                        )
+                else:
+                    db.save_assistant_message(
+                        session_id=session_id,
+                        speaker="ai_interviewer",
+                        message=f"3-minute timer expired on Question {idx + 1}; moved to next question.",
+                        question_id=question["question_id"],
+                    )
+                    st.session_state.last_submitted_banner = (
+                        f"⏱️ 3:00 Time's Up on Question {idx + 1} — moved automatically to the next question."
+                    )
+                _advance_or_finish_interview(db, session_id, idx, total)
 
     if proctor_required and not st.session_state.proctor_verified:
         st.warning(
@@ -830,6 +897,7 @@ def render_interview_room(db: DatabaseManager) -> None:
         if st.button("Switch Session to Practice Mode (Unlock Answer Box Without Camera)", use_container_width=True):
             st.session_state.proctor_required = False
             st.session_state.proctor_verified = True
+            st.session_state.question_started_at = time.time()
             db.log_proctor_event(session_id, "PROCTOR_BYPASSED", "User switched session to unproctored practice mode.")
             st.rerun()
         return
@@ -879,7 +947,7 @@ def render_interview_room(db: DatabaseManager) -> None:
                         🎙️ How to Speak Your Answer (Live Mic)
                     </div>
                     <div style="font-size:0.84rem;color:#BAE6FD;line-height:1.5;">
-                        <strong>1.</strong> Click <strong>🎙️ Live Mic Dictation</strong> in the AI Studio bar above &nbsp;→&nbsp;
+                        <strong>1.</strong> Click <strong>🎙️ Speak Answer (Live Mic)</strong> in the AI Studio bar above &nbsp;→&nbsp;
                         <strong>2.</strong> Speak clearly &nbsp;→&nbsp;
                         <strong>3.</strong> Click <strong>⏹️ Stop Dictation</strong> (or <strong>➕ Insert Spoken Text</strong>) to fill the answer box below automatically!
                     </div>
@@ -911,13 +979,16 @@ def render_interview_room(db: DatabaseManager) -> None:
             key=transcript_key,
             height=205,
             placeholder=(
-                "Type your answer here—or use Live Mic Dictation above to fill this box automatically. "
-                "Explain the core concept, why it matters, and give a brief example..."
+                "Type your answer here—or click Speak Answer (Live Mic) above to fill this box automatically. "
+                "You have 3:00 per question; submitting automatically moves to the next question."
             ),
         )
         word_cnt = len(answer_text.split()) if answer_text.strip() else 0
-        elapsed_sec = int(max(0, time.time() - st.session_state.get("question_started_at", time.time())))
-        st.caption(f"Draft length: **{word_cnt} words** • Elapsed on question: **{elapsed_sec}s**")
+        rem_m, rem_s = divmod(seconds_remaining, 60)
+        st.caption(
+            f"Draft length: **{word_cnt} words** • Time remaining: **{rem_m:02d}:{rem_s:02d} / 03:00** "
+            "(auto-advances when submitted or when 3:00 ends)"
+        )
 
         bcol1, bcol2, bcol3 = st.columns([2.2, 1.2, 0.8])
         with bcol1:
@@ -970,9 +1041,16 @@ def render_interview_room(db: DatabaseManager) -> None:
                         message=followup,
                         question_id=question["question_id"],
                     )
-                    evaluation["assistant_followup"] = followup
-                    st.session_state.last_evaluation = evaluation
-                    st.rerun()
+                    if idx + 1 >= total:
+                        st.session_state.last_submitted_banner = (
+                            f"✅ Question {idx + 1} Answer Delivered (Score: {evaluation['total_score']:.1f}/100) — Session Complete!"
+                        )
+                    else:
+                        st.session_state.last_submitted_banner = (
+                            f"✅ Question {idx + 1} Answer Delivered (Score: {evaluation['total_score']:.1f}/100) "
+                            f"— Moving to Question {idx + 2} of {total}."
+                        )
+                    _advance_or_finish_interview(db, session_id, idx, total)
                 except ValueError as exc:
                     st.error(str(exc))
     else:

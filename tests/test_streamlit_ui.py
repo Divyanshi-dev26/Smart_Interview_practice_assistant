@@ -62,7 +62,7 @@ def test_ui_interview_setup_and_empty_validation(monkeypatch, tmp_path: Path) ->
     ).run()
     next(b for b in at.button if b.label == "Submit Answer").click().run()
     assert not at.exception
-    assert any("Answer Feedback" in s.value for s in at.subheader)
+    assert any("Question 1 Answer Delivered" in s.value for s in at.success)
 
 
 def test_ui_proctored_mode_gates_questions(monkeypatch, tmp_path: Path) -> None:
