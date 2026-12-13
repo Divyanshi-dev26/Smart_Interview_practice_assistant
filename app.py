@@ -325,15 +325,15 @@ def render_home_dashboard(db: DatabaseManager) -> None:
                     labels={"session_label": "Session", "overall_score": "Score (0–100)"},
                 )
                 fig_trend.update_traces(
-                    line=dict(color="#38BDF8", width=3),
-                    marker=dict(size=9, color="#A78BFA", line=dict(color="#FFFFFF", width=1.5)),
-                    fillcolor="rgba(56, 189, 248, 0.16)",
+                    line=dict(color="#22D3EE", width=3),
+                    marker=dict(size=9, color="#06B6D4", line=dict(color="#FFFFFF", width=1.5)),
+                    fillcolor="rgba(6, 182, 212, 0.18)",
                 )
                 fig_trend.update_layout(
-                    title=dict(font=dict(color="#F8FAFC", size=15)),
-                    yaxis=dict(range=[0, 105], gridcolor="rgba(148,163,184,0.16)", color="#CBD5E1"),
-                    xaxis=dict(gridcolor="rgba(148,163,184,0.08)", color="#CBD5E1"),
-                    paper_bgcolor="rgba(14, 18, 48, 0.72)",
+                    title=dict(font=dict(color="#F0FDFA", size=15)),
+                    yaxis=dict(range=[0, 105], gridcolor="rgba(34,211,238,0.14)", color="#BAE6FD"),
+                    xaxis=dict(gridcolor="rgba(34,211,238,0.08)", color="#BAE6FD"),
+                    paper_bgcolor="rgba(6, 24, 44, 0.76)",
                     plot_bgcolor="rgba(0,0,0,0)",
                     margin=dict(l=20, r=20, t=48, b=25),
                     height=330,
@@ -656,7 +656,7 @@ def _render_feedback_panel(evaluation: dict[str, Any], question: dict[str, Any])
                 f"{evaluation['clarity_score']:.1f}",
             ],
             textposition="auto",
-            marker_color=["#4F46E5", "#0EA5E9", "#8B5CF6", "#10B981"],
+            marker_color=["#06B6D4", "#0EA5E9", "#22D3EE", "#10B981"],
         )
     )
     fig_bar.update_layout(
@@ -1079,7 +1079,7 @@ def render_session_report(db: DatabaseManager) -> None:
                 text_auto=".1f",
                 title="Question-by-Question Scores",
             )
-            fig_q.update_traces(marker_color="#4F46E5")
+            fig_q.update_traces(marker_color="#06B6D4")
             fig_q.update_layout(
                 title=dict(font=dict(color="#F8FAFC", size=15)),
                 yaxis=dict(range=[0, 105], gridcolor="rgba(148,163,184,0.16)", color="#CBD5E1"),
@@ -1169,10 +1169,10 @@ def render_history(db: DatabaseManager) -> None:
             labels={"session_label": "Session", "overall_score": "Overall Score"},
         )
         fig.update_layout(
-            title=dict(font=dict(color="#F8FAFC", size=15)),
-            yaxis=dict(range=[0, 105], gridcolor="rgba(148,163,184,0.16)", color="#CBD5E1"),
-            xaxis=dict(color="#CBD5E1"),
-            paper_bgcolor="rgba(14, 18, 48, 0.72)",
+            title=dict(font=dict(color="#F0FDFA", size=15)),
+            yaxis=dict(range=[0, 105], gridcolor="rgba(34,211,238,0.16)", color="#BAE6FD"),
+            xaxis=dict(color="#BAE6FD"),
+            paper_bgcolor="rgba(6, 24, 44, 0.76)",
             plot_bgcolor="rgba(0,0,0,0)",
             height=320,
         )
@@ -1419,7 +1419,7 @@ def render_resume_analysis(db: DatabaseManager) -> None:
                     title="Skill Alignment by Practice Role",
                     text_auto=True,
                 )
-                fig_roles.update_traces(marker_color="#8B5CF6")
+                fig_roles.update_traces(marker_color="#06B6D4")
                 fig_roles.update_layout(
                     yaxis=dict(autorange="reversed", color="#CBD5E1"),
                     xaxis=dict(color="#CBD5E1"),
