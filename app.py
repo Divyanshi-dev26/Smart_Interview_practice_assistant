@@ -47,7 +47,7 @@ from modules.report_generator import (
     save_report_markdown,
 )
 from modules.resume_analyzer import analyze_resume_text, extract_text_from_resume
-from modules.speech_to_text import transcribe_audio_bytes
+from modules.speech_to_text import is_speech_recognition_available, transcribe_audio_bytes
 from modules.ui_theme import (
     build_donut_gauge,
     build_rubric_radar_chart,
@@ -863,8 +863,8 @@ def render_interview_room(db: DatabaseManager) -> None:
     if st.session_state.last_evaluation is None:
         default_mode_idx = 1 if st.session_state.get("input_mode_choice") == "voice" else 0
         chosen_mode = st.radio(
-            "Choose how to answer this question",
-            ["⌨️ Type Answer", "🎙️ Speak Answer (Mic / Audio Recording)"],
+            "Choose how to deliver your answer",
+            ["⌨️ Type Answer", "🎙️ Speak Answer (Live Mic)"],
             index=default_mode_idx,
             horizontal=True,
             key=f"ans_mode_{session_id}_{idx}",
@@ -872,46 +872,64 @@ def render_interview_room(db: DatabaseManager) -> None:
         st.session_state.input_mode_choice = "voice" if chosen_mode.startswith("🎙️") else "text"
 
         if st.session_state.input_mode_choice == "voice":
-            st.info(
-                "🎙️ **Speak Answer:** Click **Live Mic Dictation** in the studio panel above, then click **Insert Spoken Text** — "
-                "or record/upload an audio clip below to transcribe it into your editable answer box."
+            st.markdown(
+                compact_html("""
+                <div class="sia-glass-card" style="padding:0.9rem 1.15rem;margin-bottom:0.75rem;">
+                    <div style="font-size:0.95rem;font-weight:700;color:#F0FDFA;margin-bottom:0.25rem;">
+                        🎙️ How to Speak Your Answer (Live Mic)
+                    </div>
+                    <div style="font-size:0.84rem;color:#BAE6FD;line-height:1.5;">
+                        <strong>1.</strong> Click <strong>🎙️ Live Mic Dictation</strong> in the AI Studio bar above &nbsp;→&nbsp;
+                        <strong>2.</strong> Speak clearly &nbsp;→&nbsp;
+                        <strong>3.</strong> Click <strong>⏹️ Stop Dictation</strong> (or <strong>➕ Insert Spoken Text</strong>) to fill the answer box below automatically!
+                    </div>
+                </div>
+                """),
+                unsafe_allow_html=True,
             )
-            with st.expander("🎙️ Record or Upload Spoken Audio (WAV / FLAC)", expanded=True):
-                audio_val = st.audio_input("Record your spoken answer") if hasattr(st, "audio_input") else None
-                uploaded_audio = st.file_uploader(
-                    "Or upload a WAV/FLAC audio clip",
-                    type=["wav", "flac", "aiff"],
-                    key=f"audio_upload_{session_id}_{idx}",
-                )
-                chosen_audio = audio_val or uploaded_audio
-                if chosen_audio is not None and st.button("Transcribe Audio into Answer", key=f"transcribe_{session_id}_{idx}"):
-                    audio_bytes = chosen_audio.getvalue()
-                    fname = getattr(chosen_audio, "name", "recording.wav")
-                    transcript, status_msg = transcribe_audio_bytes(audio_bytes, fname)
-                    if transcript:
-                        st.session_state[transcript_key] = transcript
-                        st.success(status_msg)
-                    else:
-                        st.warning(status_msg)
+            if is_speech_recognition_available():
+                with st.expander("Or Record / Upload Audio Clip (WAV / FLAC)", expanded=False):
+                    audio_val = st.audio_input("Record your spoken answer") if hasattr(st, "audio_input") else None
+                    uploaded_audio = st.file_uploader(
+                        "Or upload a WAV/FLAC audio clip",
+                        type=["wav", "flac", "aiff"],
+                        key=f"audio_upload_{session_id}_{idx}",
+                    )
+                    chosen_audio = audio_val or uploaded_audio
+                    if chosen_audio is not None and st.button("Transcribe Audio into Answer", key=f"transcribe_{session_id}_{idx}"):
+                        audio_bytes = chosen_audio.getvalue()
+                        fname = getattr(chosen_audio, "name", "recording.wav")
+                        transcript, status_msg = transcribe_audio_bytes(audio_bytes, fname)
+                        if transcript:
+                            st.session_state[transcript_key] = transcript
+                            st.success(status_msg)
+                        else:
+                            st.warning(status_msg)
 
         answer_text = st.text_area(
             "Your Answer",
             key=transcript_key,
             height=205,
             placeholder=(
-                "Write or speak your answer. Explain the core concept, why it matters, "
-                "and include a brief example when appropriate..."
+                "Type your answer here—or use Live Mic Dictation above to fill this box automatically. "
+                "Explain the core concept, why it matters, and give a brief example..."
             ),
         )
         word_cnt = len(answer_text.split()) if answer_text.strip() else 0
         elapsed_sec = int(max(0, time.time() - st.session_state.get("question_started_at", time.time())))
         st.caption(f"Draft length: **{word_cnt} words** • Elapsed on question: **{elapsed_sec}s**")
 
-        bcol1, bcol2 = st.columns([2, 1])
+        bcol1, bcol2, bcol3 = st.columns([2.2, 1.2, 0.8])
         with bcol1:
             submit_clicked = st.button("Submit Answer", type="primary", use_container_width=True)
         with bcol2:
             hint_clicked = st.button("Ask AI Assistant for a Hint", use_container_width=True)
+        with bcol3:
+            st.button(
+                "Clear Draft",
+                use_container_width=True,
+                on_click=lambda k=transcript_key: st.session_state.__setitem__(k, ""),
+            )
 
         if hint_clicked:
             hint_text = generate_assistant_hint(

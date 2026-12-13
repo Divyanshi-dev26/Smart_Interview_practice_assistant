@@ -599,13 +599,26 @@
     recognition.onend = function () {
       dictating = false;
       btnDictate.textContent = "🎙️ Live Mic Dictation";
+      if (liveTranscript) {
+        const textToInsert = liveTranscript;
+        liveTranscript = "";
+        btnSendTranscript.style.display = "none";
+        transcriptBox.textContent = "✅ Inserted into answer box: " + textToInsert;
+        sendValue({ event: "transcript", text: textToInsert });
+        setFrameHeight();
+      }
     };
     recognition.start();
   });
 
   btnSendTranscript.addEventListener("click", function () {
     if (liveTranscript) {
-      sendValue({ event: "transcript", text: liveTranscript });
+      const textToInsert = liveTranscript;
+      liveTranscript = "";
+      btnSendTranscript.style.display = "none";
+      transcriptBox.textContent = "✅ Inserted into answer box: " + textToInsert;
+      sendValue({ event: "transcript", text: textToInsert });
+      setFrameHeight();
     }
   });
 
